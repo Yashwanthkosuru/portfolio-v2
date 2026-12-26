@@ -137,7 +137,7 @@ for (const engine of [chromium, firefox, webkit]) {
       ]);
       assert.deepEqual(
         readFileSync(await dl.path()),
-        readFileSync("dist/Kosuru-CV.pdf"),
+        readFileSync("dist/Yashwanth_AK_Resume.pdf"),
       );
     }
     await use(".spot");

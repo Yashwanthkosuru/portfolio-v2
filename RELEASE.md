@@ -6,7 +6,7 @@ The approved design and controls are frozen at c6995e0 (after-hours-polish-appro
 
 ## Decisions before a public launch
 
-- Approve the public download. Recommend the corrected one-page Kosuru-CV.pdf for the general site, retaining the email and omitting the phone. It covers both roles, avoids inaccessible URLs and reduces exposure of employer details. It is a portfolio summary, separate from the approved application CVs. Use R1 for backend applications, R2 for full stack, after separately approving a link refresh and singular mentoring language. If a single detailed recruiting PDF is preferred, R1 is the stronger match for the site's backend case studies. No original was edited.
+- Approve the public download. Recommend the corrected one-page Yashwanth_AK_Resume.pdf for the general site, retaining the email and omitting the phone. It covers both roles, avoids inaccessible URLs and reduces exposure of employer details. It is a portfolio summary, separate from the approved application CVs. Use R1 for backend applications, R2 for full stack, after separately approving a link refresh and singular mentoring language. If a single detailed recruiting PDF is preferred, R1 is the stronger match for the site's backend case studies. No original was edited.
 - Confirm rights to display the trophy and certificate excerpts and badges, and permission for public project summaries. Confirm the current engagement remains current. Approve a production origin and separate deployment authorization. No launch credentials or domain are required for local review.
 
 ## Evidence and CV comparison
