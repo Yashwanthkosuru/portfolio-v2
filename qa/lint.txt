@@ -1,0 +1,239 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portfolio-professional@1.0.0 lint
+> biome lint *.mjs studio.ts assets/*.css && prettier --check '*.mjs' studio.ts assets/*.css
+
+assets/refine.css:226:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 1, 1)
+  
+    224 │   padding-left: 22px;
+    225 │ }
+  > 226 │ .reading p {
+        │ ^^^^^^^^^^
+    227 │   max-width: 70ch;
+    228 │ }
+  
+  i This selector specificity is (0, 1, 2)
+  
+    213 │   margin: 18px 0;
+    214 │ }
+  > 215 │ .lanes p + p {
+        │ ^^^^^^^^^^^^
+    216 │   border-color: #98acdf;
+    217 │ }
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:342:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 2, 1)
+  
+    340 │     linear-gradient(0deg, #fff8ea, transparent 14% 88%, #fff8ea);
+    341 │ }
+  > 342 │ .day .scene img,
+        │ ^^^^^^^^^^^^^^^
+    343 │ .day .water img,
+    344 │ .day .den img:not(.shore) {
+  
+  i This selector specificity is (0, 3, 1)
+  
+    131 │   font-size: 23px;
+    132 │ }
+  > 133 │ .canal[data-stop="0"] .water img {
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    134 │   filter: hue-rotate(-21deg) brightness(1.14);
+    135 │   transform: scale(1.27);
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:343:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 2, 1)
+  
+    341 │ }
+    342 │ .day .scene img,
+  > 343 │ .day .water img,
+        │ ^^^^^^^^^^^^^^^
+    344 │ .day .den img:not(.shore) {
+    345 │   filter: brightness(1.32) saturate(0.8) sepia(0.17);
+  
+  i This selector specificity is (0, 3, 1)
+  
+    131 │   font-size: 23px;
+    132 │ }
+  > 133 │ .canal[data-stop="0"] .water img {
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    134 │   filter: hue-rotate(-21deg) brightness(1.14);
+    135 │   transform: scale(1.27);
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:364:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 1, 0)
+  
+    362 │ }
+    363 │ .day .scene .spot,
+  > 364 │ .milestone {
+        │ ^^^^^^^^^^
+    365 │   z-index: 2;
+    366 │ }
+  
+  i This selector specificity is (0, 3, 0)
+  
+    145 │   display: none;
+    146 │ }
+  > 147 │ .canal[data-stop="1"] .milestone {
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    148 │   left: auto;
+    149 │   right: 12%;
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:407:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 2, 0)
+  
+    405 │   color: #743110;
+    406 │ }
+  > 407 │ .day .spot,
+        │ ^^^^^^^^^^
+    408 │ .day .toys button,
+    409 │ .day .painting {
+  
+  i This selector specificity is (0, 3, 0)
+  
+    361 │   opacity: 0.84;
+    362 │ }
+  > 363 │ .day .scene .spot,
+        │ ^^^^^^^^^^^^^^^^^
+    364 │ .milestone {
+    365 │   z-index: 2;
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:408:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 2, 1)
+  
+    406 │ }
+    407 │ .day .spot,
+  > 408 │ .day .toys button,
+        │ ^^^^^^^^^^^^^^^^^
+    409 │ .day .painting {
+    410 │   color: #ffda90;
+  
+  i This selector specificity is (0, 3, 1)
+  
+    399 │   color: #ffefd3;
+    400 │ }
+  > 401 │ .day .gallery .switch button {
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    402 │   color: #553428;
+    403 │ }
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:418:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 2, 0)
+  
+    416 │   color: white;
+    417 │ }
+  > 418 │ .day .guide {
+        │ ^^^^^^^^^^^
+    419 │   filter: drop-shadow(0 2px 0 #d6aa8a);
+    420 │ }
+  
+  i This selector specificity is (0, 4, 1)
+  
+    60 │   }
+    61 │ }
+  > 62 │ .ready.paused body .wave .guide {
+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    63 │   animation-play-state: paused;
+    64 │ }
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:532:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 3, 0)
+  
+    530 │   opacity: 0.8;
+    531 │ }
+  > 532 │ .day .scene:after {
+        │ ^^^^^^^^^^^^^^^^^
+    533 │   z-index: 1;
+    534 │ }
+  
+  i This selector specificity is (0, 4, 0)
+  
+    335 │   background: linear-gradient(#f9efdc, #ffddba 70%, #ed9980);
+    336 │ }
+  > 337 │ .day .hero .scene:after {
+        │ ^^^^^^^^^^^^^^^^^^^^^^^
+    338 │   background:
+    339 │     linear-gradient(90deg, #fff8ea, transparent 35%),
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:548:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 2, 1)
+  
+    546 │   color: white;
+    547 │ }
+  > 548 │ .day .logo img {
+        │ ^^^^^^^^^^^^^^
+    549 │   filter: brightness(0.62);
+    550 │ }
+  
+  i This selector specificity is (0, 3, 1)
+  
+    131 │   font-size: 23px;
+    132 │ }
+  > 133 │ .canal[data-stop="0"] .water img {
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    134 │   filter: hue-rotate(-21deg) brightness(1.14);
+    135 │   transform: scale(1.27);
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+assets/refine.css:575:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 1, 1)
+  
+    573 │   cursor: pointer;
+    574 │ }
+  > 575 │ .bonus input {
+        │ ^^^^^^^^^^^^
+    576 │   width: 18px;
+    577 │   height: 18px;
+  
+  i This selector specificity is (0, 2, 1)
+  
+    419 │   filter: drop-shadow(0 2px 0 #d6aa8a);
+    420 │ }
+  > 421 │ .day .note input,
+        │ ^^^^^^^^^^^^^^^^
+    422 │ .day .note textarea {
+    423 │   background: #fffcf8;
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+Checked 12 files in 27ms. No fixes applied.
+Found 10 warnings.
+Checking formatting...
+All matched files use Prettier code style!

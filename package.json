@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-professional",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node qa.mjs",
+    "build": "tsc studio.ts --ignoreConfig --target es2020 --module es2020 --moduleDetection legacy --types node --outDir dist --skipLibCheck && node build.mjs",
+    "typecheck": "tsc --allowJs --checkJs --noEmit --target esnext --module nodenext --types node --skipLibCheck build.mjs release.mjs qa.mjs studio.ts",
+    "lint": "biome lint *.mjs studio.ts assets/*.css && prettier --check '*.mjs' studio.ts assets/*.css",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

@@ -1,0 +1,8 @@
+Page  Type          URL
+   1  Annotation    mailto:kosuruyashwanth@gmail.com
+   1  Annotation    https://www.linkedin.com/in/yashwanth-a-kosuru/
+   1  Annotation    https://github.com/Yashwanthkosuru
+Extracted CV text matches 7c2166b
+Producer:        Skia/PDF m158
+Pages:           1
+Page size:       595.92 x 842.88 pts (A4)

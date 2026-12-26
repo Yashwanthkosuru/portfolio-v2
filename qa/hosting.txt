@@ -1,0 +1,5 @@
+Configured SEO for six pages, excluded 404, rejected invalid origin
+chromium headers, assets, alt attributes, direct routes, deep 404 recovery, interaction, icon and share dimensions passed
+firefox headers, assets, alt attributes, direct routes, deep 404 recovery, interaction, icon and share dimensions passed
+webkit headers, assets, alt attributes, direct routes, deep 404 recovery, interaction, icon and share dimensions passed
+Preview override and unset production origin remain non-indexable

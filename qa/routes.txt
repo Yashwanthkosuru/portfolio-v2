@@ -1,0 +1,7 @@
+dist/listing.html 26 references passed Optimising a data-intensive GraphQL API — Yashwanth A Kosuru
+dist/migration.html 26 references passed Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru
+dist/orders.html 26 references passed Building resilient, event-driven microservices — Yashwanth A Kosuru
+dist/ybuy.html 26 references passed YBuy · Explainable product discovery — Yashwanth A Kosuru
+dist/federation.html 26 references passed Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru
+dist/404.html 23 references passed Page missing — Yashwanth A Kosuru
+dist/index.html 44 references passed Backend &amp; full stack engineer — Yashwanth A Kosuru

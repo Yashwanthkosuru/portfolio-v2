@@ -1,0 +1,5 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portfolio-professional@1.0.0 build
+> tsc studio.ts --ignoreConfig --target es2020 --module es2020 --moduleDetection legacy --types node --outDir dist --skipLibCheck && node build.mjs
+

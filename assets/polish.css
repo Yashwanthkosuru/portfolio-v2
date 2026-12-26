@@ -1,0 +1,361 @@
+.guide,
+.den[data-mode="game"] .tv:before {
+  position: absolute;
+  display: block;
+  width: 48px;
+  aspect-ratio: 4/5;
+  background: url(guide.svg) 0 0/400% 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 0 #0b091f);
+}
+.track:after {
+  display: none;
+}
+.track .guide {
+  z-index: 2;
+  bottom: 36px;
+  left: calc(15% + var(--stop, 0) * 24% - 24px);
+}
+.horizon .guide {
+  bottom: 5px;
+  left: 73%;
+  width: clamp(32px, 4vw, 72px);
+  filter: drop-shadow(0 0 6px #ffb15c99);
+}
+.steam,
+.ripples,
+.den:after,
+.steam:after,
+.steam:before {
+  position: absolute;
+  pointer-events: none;
+}
+.steam {
+  left: 34%;
+  top: 71%;
+  width: 0.7%;
+  height: 2%;
+  background: #ffe3bd70;
+  box-shadow:
+    4px -6px #ffe3bd69,
+    0 -12px #fff3d475,
+    -4px -18px #ffefd44f,
+    0 -24px #fff2d042;
+}
+.water {
+  position: relative;
+}
+.water img,
+.den img {
+  border-radius: 0;
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 89%, transparent),
+    linear-gradient(transparent, #000 12%, #000 85%, transparent);
+  mask-composite: intersect;
+}
+.ripples {
+  left: 42%;
+  top: 82%;
+  width: 4%;
+  height: 0.6%;
+  background: #fff9c099;
+  box-shadow:
+    6px 8px #ffe59f99,
+    -4px 16px #ffd58a99,
+    4vw -6px #ffc37188,
+    8vw 9px #fffabe70,
+    11vw -7px #ff993e77,
+    12vw 3px #ffe68d99;
+}
+.passage {
+  background:
+    radial-gradient(ellipse at 25% 60%, #31234a, transparent 53%),
+    linear-gradient(#0d1026 80%, #241c32);
+}
+@media (min-width: 1000px) {
+  .water {
+    margin-left: max(-5vw, -148px);
+    margin-right: -6%;
+  }
+  .nook {
+    margin-right: max(-5vw, -115px);
+  }
+}
+#shelf {
+  background:
+    radial-gradient(ellipse at 71% 28%, #442739, transparent 44%),
+    linear-gradient(#241c32, #17152f 86%, #13152c);
+}
+.gallery {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.gallery .switch {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 0;
+  box-shadow: none;
+  margin-bottom: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    #100e221a 0 3px,
+    transparent 3px 43px
+  );
+}
+.gallery .switch:after,
+.gallery .switch:before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.gallery .switch:before {
+  inset: auto 0 31px;
+  height: 17px;
+  background:
+    repeating-linear-gradient(90deg, #ffcb850f 0 40px, #3b1c2529 40px 76px),
+    linear-gradient(
+      #ffcb89 0 17%,
+      #b65f42 17% 43%,
+      #814139 43% 72%,
+      #412234 72%
+    );
+  box-shadow:
+    0 7px #100e2180,
+    0 12px 14px #130f21;
+}
+.gallery .switch:after {
+  inset: auto 3% 6px;
+  height: 27px;
+  border-inline: 10px solid #874538;
+  box-shadow:
+    inset 4px 0 #4d2631,
+    inset -4px 0 #4d2631;
+}
+.gallery .switch button {
+  background: radial-gradient(ellipse at center, #fb98491c, transparent 70%);
+  gap: 23px;
+  padding: 16px 0 5px;
+}
+.gallery .switch button[aria-pressed="true"] {
+  background: radial-gradient(ellipse at 50% 40%, #ffb44747, transparent 70%);
+}
+.gallery .switch button[aria-pressed="true"] span {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.gallery .switch .pixel {
+  height: clamp(68px, 8vw, 112px);
+  max-width: 95%;
+  transform: translateY(14px);
+  filter: drop-shadow(0 4px #2e1823);
+}
+.gallery .switch button:hover .pixel,
+.gallery .switch button:focus-visible .pixel {
+  transform: translateY(1px);
+}
+.gallery figure img {
+  filter: drop-shadow(0 8px 16px #08051c88);
+}
+.nook {
+  min-width: 0;
+}
+.den:after {
+  content: "";
+  inset: 4px;
+  background:
+    radial-gradient(ellipse 12% 17% at 76% 47%, #ffb33255, transparent),
+    radial-gradient(circle at 47% 76%, #ffaf3244, transparent);
+}
+.den.outside:after {
+  background: radial-gradient(ellipse at 50% 55%, #ffb3522b, transparent 50%);
+}
+.tune {
+  font:
+    14px/1.6 Plex,
+    monospace;
+  color: var(--mint);
+  min-height: 3.3em;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 3% 0;
+}
+.ready .outside .toys {
+  display: none;
+}
+.den .toys button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--mint);
+  background: #16142deb;
+  color: var(--mint);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.toys button:nth-child(1) {
+  left: 26%;
+  top: 34%;
+}
+.toys button:nth-child(2) {
+  left: 55%;
+  top: 29%;
+}
+.toys button:nth-child(3) {
+  left: 15%;
+  top: 62%;
+}
+.toys button:is(:hover, [aria-pressed="true"]),
+.painting:hover {
+  background: var(--mint);
+  color: var(--night);
+  box-shadow: 0 0 18px #ffc16c77;
+}
+.tv,
+.record {
+  pointer-events: none;
+  position: absolute;
+}
+.tv {
+  left: 7%;
+  top: 22%;
+  width: 23%;
+  height: 34%;
+  overflow: hidden;
+}
+.den[data-mode="game"] .tv:before {
+  content: "";
+  width: 35%;
+  bottom: 2%;
+  left: 27%;
+}
+.den[data-mode="anime"] .tv:after {
+  content: "";
+  position: absolute;
+  top: 27%;
+  left: 24%;
+  width: 7%;
+  aspect-ratio: 1;
+  background: #fff;
+  box-shadow:
+    5px -4px #fff2ca,
+    10px -8px #ffd184,
+    15px -12px #fcb564a0,
+    -4px 0 white,
+    0 4px white;
+}
+.den[data-mode="film"] .tv {
+  border-block: 1vw solid #0a0921;
+  clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%);
+}
+.den[data-mode="vinyl"] .record {
+  top: 49%;
+  left: 57%;
+  width: 1%;
+  height: 3%;
+  background: #ffde94;
+  box-shadow:
+    5px 0 #f79764,
+    10px 2px #ffd490,
+    15px -3px #fff6ba,
+    20px 0 #ff9876;
+}
+@keyframes wave {
+  to {
+    background-position: 133.3333% 0;
+  }
+}
+@keyframes drift {
+  to {
+    opacity: 0.12;
+    translate: -3px -17px;
+  }
+}
+@keyframes shimmer {
+  to {
+    opacity: 0.22;
+    translate: 3px 2px;
+  }
+}
+@keyframes streak {
+  from {
+    translate: 70px -45px;
+  }
+  to {
+    translate: -35px 35px;
+  }
+}
+@keyframes meter {
+  to {
+    scale: 1 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ready:not(.paused) :where(.track) .guide {
+    transition: left 0.52s ease-in-out;
+  }
+  .ready body:has(.weather) .guide,
+  .ready .den[data-mode="game"] .tv:before {
+    animation: wave 2s steps(4) infinite;
+  }
+  .ready .steam {
+    animation: drift 3s steps(7) infinite;
+  }
+  .ready .ripples,
+  .ready .den:after {
+    animation: shimmer 2.8s steps(6) infinite alternate;
+  }
+  .ready .den[data-mode="anime"] .tv:after {
+    animation: streak 3s steps(25) infinite;
+  }
+  .ready .den[data-mode="vinyl"] .record {
+    animation: meter 0.65s steps(4) infinite alternate;
+  }
+  .ready.paused body :is(.guide, .steam, .ripples),
+  .ready.paused .den[data-mode] .record,
+  .ready.paused .den:after,
+  .ready.paused .den[data-mode] .tv:before,
+  .ready.paused .den[data-mode] .tv:after {
+    animation-play-state: paused;
+  }
+}
+@media (max-width: 740px) {
+  .track .guide {
+    width: 30px;
+    bottom: 29px;
+    left: calc(16% + var(--stop, 0) * 23% - 15px);
+  }
+  .den .toys button,
+  .painting {
+    width: 34px;
+    height: 34px;
+  }
+  .water,
+  .nook {
+    margin-inline: -4%;
+  }
+  .tune {
+    font-size: 12px;
+  }
+}
+
+.den[data-mode="film"]:after {
+  background: radial-gradient(
+    ellipse 47% 62% at 19% 40%,
+    transparent 29%,
+    #0a0921ac 90%
+  );
+  animation: none;
+  mask-image:
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+    linear-gradient(transparent, black 12%, black 85%, transparent);
+  mask-composite: intersect;
+}
+.den .painting.js {
+  z-index: 2;
+}

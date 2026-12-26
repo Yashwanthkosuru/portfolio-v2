@@ -1,0 +1,27 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portfolio-professional@1.0.0 test
+> node qa.mjs
+
+chromium 390 Email selected. Use Copy to save it.
+chromium pointer passed
+chromium 1440 Email selected. Use Copy to save it.
+chromium keyboard passed
+Intentionally missing hero image retained navigation
+Static fallback passed
+chromium file preview and motion passed
+firefox 390 Email copied
+firefox pointer passed
+firefox 1440 Email copied
+firefox keyboard passed
+Intentionally missing hero image retained navigation
+Static fallback passed
+firefox file preview and motion passed
+webkit 390 Email copied
+webkit pointer passed
+webkit 1440 Email copied
+webkit keyboard passed
+Intentionally missing hero image retained navigation
+Static fallback passed
+webkit file preview and motion passed
+168 renders []

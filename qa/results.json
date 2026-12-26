@@ -1,0 +1,3829 @@
+{
+  "results": [
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1440,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 188,
+      "bytes": 1090683,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 28,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "#work > .wrap > .eyebrow"
+            ],
+            [
+              "#work > .wrap > h2"
+            ],
+            [
+              ".labtop > strong"
+            ],
+            [
+              ".labtop > strong > span"
+            ],
+            [
+              ".labtop > small"
+            ],
+            [
+              ".category"
+            ],
+            [
+              ".product > div > small"
+            ],
+            [
+              "h3[data-model=\"\"]"
+            ],
+            [
+              "b[data-price=\"\"]"
+            ],
+            [
+              "p[data-spec=\"\"]"
+            ],
+            [
+              ".feature:nth-child(3) > .copyblock > small"
+            ],
+            [
+              ".feature:nth-child(3) > .copyblock > h3"
+            ],
+            [
+              ".feature:nth-child(3) > .copyblock > p:nth-child(3)"
+            ],
+            [
+              ".copyblock > p:nth-child(4)"
+            ],
+            [
+              "a[href$=\"ybuy.html\"]"
+            ],
+            [
+              "#timing > small:nth-child(1)"
+            ],
+            [
+              "#timing > strong"
+            ],
+            [
+              "#timing > strong > span"
+            ],
+            [
+              ".bars > div:nth-child(1)"
+            ],
+            [
+              ".bars > div:nth-child(1) > b"
+            ],
+            [
+              ".bars > div:nth-child(2)"
+            ],
+            [
+              ".bars > div:nth-child(2) > b"
+            ],
+            [
+              "small:nth-child(4)"
+            ],
+            [
+              "#timing > details > summary"
+            ],
+            [
+              ".reverse > .copyblock > small"
+            ],
+            [
+              ".reverse > .copyblock > h3"
+            ],
+            [
+              ".reverse > .copyblock > p"
+            ],
+            [
+              "a[href$=\"listing.html\"]"
+            ],
+            [
+              ".eng > div:nth-child(1) > small"
+            ],
+            [
+              ".eng > div:nth-child(1) > h3"
+            ],
+            [
+              ".eng > div:nth-child(1) > p"
+            ],
+            [
+              ".shortcuts > a[href$=\"migration.html\"]"
+            ],
+            [
+              ".shortcuts > a[href$=\"federation.html\"]"
+            ],
+            [
+              ".shortcuts > a[href$=\"orders.html\"]"
+            ],
+            [
+              "details[open=\"\"] > summary"
+            ],
+            [
+              "details[open=\"\"] > .flow > small"
+            ],
+            [
+              "details[open=\"\"] > .flow > .chain > div:nth-child(1) > b"
+            ],
+            [
+              "details[open=\"\"] > .flow > .chain > div:nth-child(2) > b"
+            ],
+            [
+              "details[open=\"\"] > .flow > .chain > div:nth-child(3) > b"
+            ],
+            [
+              "details[open=\"\"] > .flow > p"
+            ],
+            [
+              "details[open=\"\"] > a[href$=\"migration.html\"]"
+            ],
+            [
+              "details:nth-child(2) > summary"
+            ],
+            [
+              "details:nth-child(3) > summary"
+            ],
+            [
+              "#systems > .wrap > .eyebrow"
+            ],
+            [
+              "#systems > .wrap > h2"
+            ],
+            [
+              "#systems > .wrap > p"
+            ],
+            [
+              "button[data-step=\"0\"] > b"
+            ],
+            [
+              "button[data-step=\"1\"] > b"
+            ],
+            [
+              "button[data-step=\"2\"] > b"
+            ],
+            [
+              "button[data-step=\"3\"] > b"
+            ],
+            [
+              ".layer:nth-child(1) > div > small"
+            ],
+            [
+              ".layer:nth-child(1) > div > h3"
+            ],
+            [
+              ".layer:nth-child(1) > p"
+            ],
+            [
+              ".toolbox > p:nth-child(1)"
+            ],
+            [
+              "p:nth-child(1) > strong"
+            ],
+            [
+              ".toolbox > p:nth-child(2)"
+            ],
+            [
+              "p:nth-child(2) > strong"
+            ],
+            [
+              ".toolbox > p:nth-child(3)"
+            ],
+            [
+              "p:nth-child(3) > strong"
+            ],
+            [
+              "#about > .wrap > .eyebrow"
+            ],
+            [
+              "#about > .wrap > h2"
+            ],
+            [
+              ".milestone > span"
+            ],
+            [
+              ".milestone > b"
+            ],
+            [
+              ".pass"
+            ],
+            [
+              ".waypoints > button:nth-child(1)"
+            ],
+            [
+              ".waypoints > button:nth-child(2)"
+            ],
+            [
+              ".waypoints > button:nth-child(3)"
+            ],
+            [
+              ".chosen > small"
+            ],
+            [
+              ".chosen > h3"
+            ],
+            [
+              ".chosen > p"
+            ],
+            [
+              ".stops > div:nth-child(2) > small"
+            ],
+            [
+              ".stops > div:nth-child(2) > h3"
+            ],
+            [
+              ".stops > div:nth-child(2) > p"
+            ],
+            [
+              ".stops > div:nth-child(3) > small"
+            ],
+            [
+              ".stops > div:nth-child(3) > h3"
+            ],
+            [
+              ".stops > div:nth-child(3) > p"
+            ],
+            [
+              "a[href$=\"#shelf\"]"
+            ],
+            [
+              ".awards > div:nth-child(1) > .eyebrow"
+            ],
+            [
+              ".awards > div:nth-child(1) > h2"
+            ],
+            [
+              ".awards > div:nth-child(1) > p:nth-child(3)"
+            ],
+            [
+              ".awards > div:nth-child(1) > h3"
+            ],
+            [
+              "p:nth-child(6)"
+            ],
+            [
+              "button:nth-child(1) > span"
+            ],
+            [
+              "button:nth-child(2) > span"
+            ],
+            [
+              "button:nth-child(3) > span"
+            ],
+            [
+              "figure:nth-child(1) > figcaption"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              ".letter > summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1440,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 97,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "#timing > small:nth-child(1)"
+            ],
+            [
+              "strong"
+            ],
+            [
+              "strong > span"
+            ],
+            [
+              ".bars > div:nth-child(1)"
+            ],
+            [
+              "div:nth-child(1) > b"
+            ],
+            [
+              ".bars > div:nth-child(2)"
+            ],
+            [
+              ".bars > div:nth-child(2) > b"
+            ],
+            [
+              "small:nth-child(4)"
+            ],
+            [
+              "#timing > details > summary"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              ".letter > summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1440,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 55,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1440,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 48,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1440,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 68,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1440,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 98,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 27,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "strong"
+            ],
+            [
+              "strong > span"
+            ],
+            [
+              ".labtop > small"
+            ],
+            [
+              ".category"
+            ],
+            [
+              ".product > div > small"
+            ],
+            [
+              "h3"
+            ],
+            [
+              "b[data-price=\"\"]"
+            ],
+            [
+              "p[data-spec=\"\"]"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1440,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 41,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "small"
+            ],
+            [
+              "h2"
+            ],
+            [
+              "div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 390,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 112,
+      "bytes": 937444,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 28,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "#work > .wrap > .eyebrow"
+            ],
+            [
+              "#work > .wrap > h2"
+            ],
+            [
+              ".labtop > strong"
+            ],
+            [
+              ".labtop > strong > span"
+            ],
+            [
+              ".labtop > small"
+            ],
+            [
+              ".category"
+            ],
+            [
+              ".product > div > small"
+            ],
+            [
+              "h3[data-model=\"\"]"
+            ],
+            [
+              "b[data-price=\"\"]"
+            ],
+            [
+              "p[data-spec=\"\"]"
+            ],
+            [
+              ".feature:nth-child(3) > .copyblock > small"
+            ],
+            [
+              ".feature:nth-child(3) > .copyblock > h3"
+            ],
+            [
+              ".feature:nth-child(3) > .copyblock > p:nth-child(3)"
+            ],
+            [
+              ".copyblock > p:nth-child(4)"
+            ],
+            [
+              "a[href$=\"ybuy.html\"]"
+            ],
+            [
+              "#timing > small:nth-child(1)"
+            ],
+            [
+              "#timing > strong"
+            ],
+            [
+              "#timing > strong > span"
+            ],
+            [
+              ".bars > div:nth-child(1)"
+            ],
+            [
+              ".bars > div:nth-child(1) > b"
+            ],
+            [
+              ".bars > div:nth-child(2)"
+            ],
+            [
+              ".bars > div:nth-child(2) > b"
+            ],
+            [
+              "small:nth-child(4)"
+            ],
+            [
+              "#timing > details > summary"
+            ],
+            [
+              ".reverse > .copyblock > small"
+            ],
+            [
+              ".reverse > .copyblock > h3"
+            ],
+            [
+              ".reverse > .copyblock > p"
+            ],
+            [
+              "a[href$=\"listing.html\"]"
+            ],
+            [
+              ".eng > div:nth-child(1) > small"
+            ],
+            [
+              ".eng > div:nth-child(1) > h3"
+            ],
+            [
+              ".eng > div:nth-child(1) > p"
+            ],
+            [
+              ".shortcuts > a[href$=\"migration.html\"]"
+            ],
+            [
+              ".shortcuts > a[href$=\"federation.html\"]"
+            ],
+            [
+              ".shortcuts > a[href$=\"orders.html\"]"
+            ],
+            [
+              "details[open=\"\"] > summary"
+            ],
+            [
+              "details[open=\"\"] > .flow > small"
+            ],
+            [
+              "details[open=\"\"] > .flow > .chain > div:nth-child(1) > b"
+            ],
+            [
+              "details[open=\"\"] > .flow > .chain > div:nth-child(2) > b"
+            ],
+            [
+              "details[open=\"\"] > .flow > .chain > div:nth-child(3) > b"
+            ],
+            [
+              "details[open=\"\"] > .flow > p"
+            ],
+            [
+              "details[open=\"\"] > a[href$=\"migration.html\"]"
+            ],
+            [
+              "details:nth-child(2) > summary"
+            ],
+            [
+              "details:nth-child(3) > summary"
+            ],
+            [
+              "#systems > .wrap > .eyebrow"
+            ],
+            [
+              "#systems > .wrap > h2"
+            ],
+            [
+              "#systems > .wrap > p"
+            ],
+            [
+              "button[data-step=\"0\"] > b"
+            ],
+            [
+              "button[data-step=\"1\"] > b"
+            ],
+            [
+              "button[data-step=\"2\"] > b"
+            ],
+            [
+              "button[data-step=\"3\"] > b"
+            ],
+            [
+              ".layer:nth-child(1) > div > small"
+            ],
+            [
+              ".layer:nth-child(1) > div > h3"
+            ],
+            [
+              ".layer:nth-child(1) > p"
+            ],
+            [
+              ".toolbox > p:nth-child(1)"
+            ],
+            [
+              "p:nth-child(1) > strong"
+            ],
+            [
+              ".toolbox > p:nth-child(2)"
+            ],
+            [
+              "p:nth-child(2) > strong"
+            ],
+            [
+              ".toolbox > p:nth-child(3)"
+            ],
+            [
+              "p:nth-child(3) > strong"
+            ],
+            [
+              "#about > .wrap > .eyebrow"
+            ],
+            [
+              "#about > .wrap > h2"
+            ],
+            [
+              ".milestone > span"
+            ],
+            [
+              ".milestone > b"
+            ],
+            [
+              ".pass"
+            ],
+            [
+              ".waypoints > button:nth-child(1)"
+            ],
+            [
+              ".waypoints > button:nth-child(2)"
+            ],
+            [
+              ".waypoints > button:nth-child(3)"
+            ],
+            [
+              ".chosen > small"
+            ],
+            [
+              ".chosen > h3"
+            ],
+            [
+              ".chosen > p"
+            ],
+            [
+              ".stops > div:nth-child(2) > small"
+            ],
+            [
+              ".stops > div:nth-child(2) > h3"
+            ],
+            [
+              ".stops > div:nth-child(2) > p"
+            ],
+            [
+              ".stops > div:nth-child(3) > small"
+            ],
+            [
+              ".stops > div:nth-child(3) > h3"
+            ],
+            [
+              ".stops > div:nth-child(3) > p"
+            ],
+            [
+              "a[href$=\"#shelf\"]"
+            ],
+            [
+              ".awards > div:nth-child(1) > .eyebrow"
+            ],
+            [
+              ".awards > div:nth-child(1) > h2"
+            ],
+            [
+              ".awards > div:nth-child(1) > p:nth-child(3)"
+            ],
+            [
+              ".awards > div:nth-child(1) > h3"
+            ],
+            [
+              "p:nth-child(6)"
+            ],
+            [
+              "button:nth-child(1) > span"
+            ],
+            [
+              "button:nth-child(2) > span"
+            ],
+            [
+              "button:nth-child(3) > span"
+            ],
+            [
+              "figure:nth-child(1) > figcaption"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              ".letter > summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 390,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 77,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "#timing > small:nth-child(1)"
+            ],
+            [
+              "strong"
+            ],
+            [
+              "strong > span"
+            ],
+            [
+              ".bars > div:nth-child(1)"
+            ],
+            [
+              "div:nth-child(1) > b"
+            ],
+            [
+              ".bars > div:nth-child(2)"
+            ],
+            [
+              ".bars > div:nth-child(2) > b"
+            ],
+            [
+              "small:nth-child(4)"
+            ],
+            [
+              "#timing > details > summary"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              ".letter > summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 390,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 54,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 390,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 45,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 390,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 42,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 390,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 68,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 27,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "strong"
+            ],
+            [
+              "strong > span"
+            ],
+            [
+              ".labtop > small"
+            ],
+            [
+              ".category"
+            ],
+            [
+              ".product > div > small"
+            ],
+            [
+              "h3"
+            ],
+            [
+              "b[data-price=\"\"]"
+            ],
+            [
+              "p[data-spec=\"\"]"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > small"
+            ],
+            [
+              "div:nth-child(1) > h2"
+            ],
+            [
+              ".wrap:nth-child(2) > div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 390,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 52,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ],
+      "axePassed": 21,
+      "axeIncomplete": [
+        [
+          "color-contrast",
+          [
+            [
+              "small"
+            ],
+            [
+              "h2"
+            ],
+            [
+              "div:nth-child(1) > p"
+            ],
+            [
+              ".reach > div > a"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(1)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a:nth-child(2)"
+            ],
+            [
+              "nav[aria-label=\"Social profiles\"] > a[href$=\"Kosuru-CV.pdf\"][download=\"\"]"
+            ],
+            [
+              "summary"
+            ],
+            [
+              ".bye > span"
+            ],
+            [
+              ".end"
+            ],
+            [
+              "a[href$=\"#top\"]"
+            ]
+          ]
+        ],
+        [
+          "label-content-name-mismatch",
+          [
+            [
+              ".theme"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 320,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 92,
+      "bytes": 937444,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 320,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 48,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 320,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 31,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 320,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 35,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 320,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 167,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 320,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 80,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 320,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 49,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 741,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 51,
+      "bytes": 937444,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 741,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 59,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 741,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 38,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 741,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 31,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 741,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 46,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 741,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 45,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 741,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 30,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 768,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 60,
+      "bytes": 75908,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 768,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 39,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 768,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 37,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 768,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 45,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 768,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 32,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 768,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 37,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 768,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 54,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 920,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 65,
+      "bytes": 75908,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 920,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 78,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 920,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 76,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 920,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 69,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 920,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 155,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 920,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 57,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 920,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 45,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1024,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 170,
+      "bytes": 75908,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1024,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 27,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1024,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 31,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1024,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 44,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1024,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 26,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1024,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 46,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1024,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 27,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1920,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 82,
+      "bytes": 75908,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1920,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 95,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1920,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 57,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1920,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 53,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1920,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 39,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1920,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 48,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "158.0.8127.0",
+      "engine": "chromium",
+      "width": 1920,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 41,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1440,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 420,
+      "bytes": 1090943,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1440,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 267,
+      "bytes": 114473,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1440,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 112,
+      "bytes": 115076,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1440,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 132,
+      "bytes": 114751,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1440,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 85,
+      "bytes": 114745,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1440,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 95,
+      "bytes": 117391,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1440,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 122,
+      "bytes": 109054,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 390,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 131,
+      "bytes": 141730,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 390,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 78,
+      "bytes": 114473,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 390,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 129,
+      "bytes": 115076,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 390,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 106,
+      "bytes": 141768,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 390,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 71,
+      "bytes": 115005,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 390,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 121,
+      "bytes": 117651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 390,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 83,
+      "bytes": 109314,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 320,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 174,
+      "bytes": 1030283,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 320,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 198,
+      "bytes": 114733,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 320,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 129,
+      "bytes": 115336,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 320,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 152,
+      "bytes": 115011,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 320,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 87,
+      "bytes": 115005,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 320,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 129,
+      "bytes": 117651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 320,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 101,
+      "bytes": 109314,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 741,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 108,
+      "bytes": 1003526,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 741,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 89,
+      "bytes": 114733,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 741,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 116,
+      "bytes": 115336,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 741,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 371,
+      "bytes": 115011,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 741,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 88,
+      "bytes": 115005,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 741,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 83,
+      "bytes": 117651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 741,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 73,
+      "bytes": 109314,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 768,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 95,
+      "bytes": 1003526,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 768,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 116,
+      "bytes": 114733,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 768,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 106,
+      "bytes": 115336,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 768,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 119,
+      "bytes": 115011,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 768,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 80,
+      "bytes": 115005,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 768,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 82,
+      "bytes": 144408,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 768,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 132,
+      "bytes": 109314,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 920,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 113,
+      "bytes": 1030283,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 920,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 88,
+      "bytes": 114733,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 920,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 91,
+      "bytes": 115336,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 920,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 137,
+      "bytes": 115011,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 920,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 109,
+      "bytes": 115005,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 920,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 73,
+      "bytes": 117651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 920,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 61,
+      "bytes": 109314,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1024,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 105,
+      "bytes": 1003526,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1024,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 66,
+      "bytes": 114733,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1024,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 69,
+      "bytes": 115336,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1024,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 62,
+      "bytes": 115011,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1024,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 126,
+      "bytes": 115005,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1024,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 66,
+      "bytes": 117651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1024,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 72,
+      "bytes": 109314,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1920,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 91,
+      "bytes": 1003526,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1920,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 55,
+      "bytes": 114733,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1920,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 65,
+      "bytes": 115336,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1920,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 89,
+      "bytes": 115011,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1920,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 111,
+      "bytes": 115005,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1920,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 85,
+      "bytes": 117651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "162.0.1",
+      "engine": "firefox",
+      "width": 1920,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 66,
+      "bytes": 109314,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1440,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 38,
+      "bytes": 354793,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1440,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 33,
+      "bytes": 48651,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1440,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 28,
+      "bytes": 49254,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1440,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 38,
+      "bytes": 48929,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1440,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 35,
+      "bytes": 48923,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1440,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 35,
+      "bytes": 51569,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1440,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 36,
+      "bytes": 43232,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 390,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 67,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 390,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 35,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 390,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 29,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 390,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 27,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 390,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 27,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 390,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 26,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 390,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 24,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 320,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 43,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 320,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 155,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 320,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 21,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 320,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 23,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 320,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 23,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 320,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 24,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 320,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 29,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 741,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 39,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 741,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 22,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 741,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 24,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 741,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 23,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 741,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 28,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 741,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 35,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 741,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 31,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 768,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 55,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 768,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 33,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 768,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 24,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 768,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 30,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 768,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 24,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 768,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 31,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 768,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 30,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 920,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 44,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 920,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 21,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 920,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 29,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 920,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 36,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 920,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 34,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 920,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 44,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 920,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 87,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1024,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 57,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1024,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 70,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1024,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 28,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1024,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 27,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1024,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 24,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1024,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 28,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1024,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 23,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1920,
+      "name": "index",
+      "overflow": 0,
+      "title": "Backend & full stack engineer — Yashwanth A Kosuru",
+      "loadMs": 52,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1920,
+      "name": "listing",
+      "overflow": 0,
+      "title": "Optimising a data-intensive GraphQL API — Yashwanth A Kosuru",
+      "loadMs": 37,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1920,
+      "name": "migration",
+      "overflow": 0,
+      "title": "Modernising legacy microservices with serverless architecture — Yashwanth A Kosuru",
+      "loadMs": 39,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1920,
+      "name": "federation",
+      "overflow": 0,
+      "title": "Centralised authorisation in a federated GraphQL architecture — Yashwanth A Kosuru",
+      "loadMs": 27,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1920,
+      "name": "orders",
+      "overflow": 0,
+      "title": "Building resilient, event-driven microservices — Yashwanth A Kosuru",
+      "loadMs": 27,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1920,
+      "name": "ybuy",
+      "overflow": 0,
+      "title": "YBuy · Explainable product discovery — Yashwanth A Kosuru",
+      "loadMs": 23,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    },
+    {
+      "browser": "27.2",
+      "engine": "webkit",
+      "width": 1920,
+      "name": "404",
+      "overflow": 0,
+      "title": "Page missing — Yashwanth A Kosuru",
+      "loadMs": 26,
+      "bytes": 0,
+      "fonts": [
+        "loaded",
+        "loaded",
+        "loaded"
+      ]
+    }
+  ],
+  "errors": []
+}
