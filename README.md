@@ -1,14 +1,51 @@
-# portfolio-v2
-Portfolio Repository V2 for Yashwanth-A-Kosuru
+# Yashwanth A Kosuru • portfolio
 
+The Git checkout is the source of truth. No ZIP staging, pre-existing dist, PDF generator or browser installation is needed to build.
 
-# Yashwanth A Kosuru • After Hours
+## Run locally
 
-See REFINEMENT.md for current changes and dependencies. RUN.md covers local viewing and Vercel. The older RELEASE.md and STATUS.md contain historical evidence. The current branch is portfolio-refinement. The approved baseline at 7c2166b is preserved by after-hours-release-candidate and pre-refinement.
+Use Node 24.x, npm and Python 3. Run these commands in the repository.
 
-## Development
+    npm ci --include=dev
+    npm run build
+    npm run preview
 
-Use Node 24, npm and Python 3 to develop. Run npm ci then npx playwright install chromium firefox webkit. Run npm run build, npm run typecheck and npm run lint. Start npm run preview and run npm test in a second terminal in the same project. Tests replace screenshots and results.json. CHROME can point to an installed Chromium binary. This cloud environment used a temporary @sparticuz/chromium binary for the build and Chromium tests because the bundled system launcher was incomplete. Firefox and WebKit came from Playwright. For Daybreak tests, start a second loopback server on port 4174 serving dist and run node qa/refinement.mjs. Run node qa/validate.mjs to exercise local Vercel staging and response headers. Check the CV after rebuilding because local font metrics vary.
+Open http://127.0.0.1:4173/ and stop with Control-C. This serves the portable dist directory. Opening dist/index.html directly works too, though file storage varies by browser. To check the staged output use python3 -m http.server 4173 --bind 127.0.0.1 --directory public. The simple server has its own error page. The hosting test below checks nested errors.
 
-build.mjs assembles shared navigation, five detail pages, home, error document and CV. stories.mjs supplies the longer cases. graphics.mjs contains the flow symbols and examples. sprites.mjs draws original pixel art. world.mjs draws the four-frame character strip and assets/polish.css controls stepping, motion and scene edges. art/NOTES.md explains the atlas, asset provenance and licences. studio.ts compiles to a small classic script so controls work from disk. Without JavaScript, all layer descriptions and award images are available, the headphone example stays on its initial state, and native disclosure elements still work. No telemetry or backend. Author-controlled HTML only. assets holds design tokens, responsive CSS, licensed local fonts and web images. Use release.mjs with the compact staging folder as described in RUN.md. See NIGHT-STUDY.md and RESEARCH.md for design evidence and STATUS.md for content decisions and QA.
+For iPhone testing only on a trusted network, serve dist with python3 -m http.server 4173 --bind 0.0.0.0 --directory dist. Use http://<Mac-Wi-Fi-IP>:4173/ on the same Wi-Fi. Find the IP under System Settings → Wi-Fi → Details → TCP/IP. Stop promptly. Never serve the project root.
 
+## Deploy from Git on Vercel after approval
+
+1. Review the local commits first. Pushing to a connected branch can trigger a deployment. Confirm the intended repository, production branch and access controls before authorizing a push.
+2. Import the approved Git repository in Vercel, or check its existing integration. Use the directory containing package.json as Root Directory, framework Other and Node 24.x. Keep system environment variables enabled. The committed vercel.json selects npm ci --include=dev, npm run build and public. No local output needs to be uploaded. Future authorized Git changes rebuild all pages.
+3. Set SITE_ORIGIN only for Production to the final approved HTTPS origin without a path. Preview builds and builds without an origin stay noindex, disallow crawling and omit the sitemap. For internal testing keep SITE_ORIGIN unset. Noindex is not access control. Vercel Standard Protection excludes production domains. Confirm protection separately before exposing any internal production build.
+4. See .env.example for public settings. Use Vercel Environment Variables, not a committed .env file. Local scripts read the process environment. Test email setup separately as described below.
+5. Verify /, all five .html cases, /Yashwanth_AK_Resume.pdf, /share.jpg, /mark.svg and a nested missing URL returning the custom page with HTTP 404. Keep cleanUrls false. Verify production headers, robots.txt, sitemap.xml, canonical and social URLs and the YBuy link after domain renewal. Check actual Safari and iPhone Safari. Keep the prior deployment available for rollback.
+
+The build compiles studio.ts and generates the seven HTML files, guide and static assets into dist. release.mjs publishes an explicit allowlist to public, rejects unexpected output files and uses root-relative 404 resources. R3 is tracked as assets/Yashwanth_AK_Resume.pdf and copied without modification. When replacing it with a later approved binary, verify the original and update the SHA-256 pin in release.mjs. The approved share image is tracked as assets/share.jpg.
+
+## Contact
+
+With delivery off, visitors can email the owner directly. No form input is collected. The confirmed YBuy URL is linked separately on the homepage and case page. No YBuy source is required.
+
+To activate EmailJS, verify the service, public key, template, fixed owner recipient, reply-to mapping, allowed production origin, provider abuse controls and quota in the owner account. The original template uses from_name, from_email and message. Subject and optional organisation are folded into the message. Use escaped template variables and never let the visitor set the recipient. Configure service-side spam protection. The honeypot, cooldown and in-flight lock are supplementary. If a CAPTCHA is required, integrate and test it before activation.
+
+Only after verification set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY and EMAILJS_ENABLED=true in Production alongside SITE_ORIGIN. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits connections only to the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
+
+## Verify
+
+Run npm run typecheck, npm run lint, npm run build and npm audit. Install test browsers locally with npx playwright install chromium firefox webkit. Use a disposable checkout for regression tests because the existing qa folder contains historical screenshots that the tests replace.
+
+- With npm run preview running, run npm test in another terminal.
+- Serve dist on loopback port 4174 in place of 4173 and run npm run test:refinement for Daybreak and mocked contact states.
+- Run npm run test:hosting for the local production and preview simulation. It rewrites public in test mode. Rebuild afterwards.
+- Biome reports descending selector specificity in assets/refine.css around the field controls, Daybreak overrides and responsive rules. These layered selectors are retained to preserve the approved cascade. Check both themes, keyboard focus, the gallery and the contact fallback before changing their order.
+
+Older delivery documents describe previous snapshots. This README supersedes their publishing and R3 instructions. Keep source documents, tests, environment files, private credentials and generated folders out of public.
+
+Official references
+- https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
+- https://vercel.com/docs/builds/configure-a-build
+- https://vercel.com/docs/project-configuration/vercel-json
+- https://vercel.com/kb/guide/custom-404-page
+- https://www.emailjs.com/docs/rest-api/send/

@@ -1,3 +1,5 @@
+> Historical snapshot. Use README.md for the current Git-based Vercel workflow and résumé.
+
 # Yashwanth A Kosuru • private refinement review
 
 The portfolio-refinement branch starts at 7c2166b, preserved by pre-refinement and after-hours-release-candidate. Prior checkpoints remain intact. f29e7dd implements personal branding, engineering notes and theme changes. 920a36c adds the illustrative budget bonus, locks delivery and includes the regression harness. The final local tag is kosuru-refinement-review. No changes to other repositories, deployment, purchase, push or real email.

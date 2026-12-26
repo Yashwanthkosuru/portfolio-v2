@@ -1,3 +1,5 @@
+> Historical snapshot. Use README.md for the current Git-based Vercel workflow and résumé.
+
 > Historical evidence for 7c2166b. See REFINEMENT.md for current validation, contact status and R3 requirements.
 
 # After Hours • private release candidate

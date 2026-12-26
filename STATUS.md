@@ -1,3 +1,5 @@
+> Historical snapshot. Use README.md for the current Git-based Vercel workflow and résumé.
+
 # Current refinement
 
 See REFINEMENT.md and RUN.md. Local review build complete on portfolio-refinement. Pending R3, verified product destination, live contact protections, device checks and explicit launch approval.

@@ -1,3 +1,5 @@
+> Historical snapshot. Use README.md for the current Git-based Vercel workflow and résumé.
+
 # Yashwanth A Kosuru • private refinement preview
 
 Use HTTP for consistent theme and session persistence. Browsers may isolate storage on file URLs. R3 is pending and the contact form is disabled. No email will be sent.
