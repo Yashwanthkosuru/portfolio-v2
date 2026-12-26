@@ -325,13 +325,25 @@ const note = required(document.querySelector<HTMLFormElement>(".note"));
 const sendButton = required(note.querySelector("button"));
 const statusLine = required(note.querySelector(".notice"));
 // Empty until the owner verifies the template, allowed origins and spam controls.
-const emailConfig = { service_id: "", template_id: "", user_id: "" };
-const enabled = Object.values(emailConfig).every(Boolean);
+const configNode = document.querySelector<HTMLMetaElement>(
+  'meta[name="contact-settings"]',
+);
+const emailConfig = {
+  service_id: configNode?.dataset.service,
+  template_id: configNode?.dataset.template,
+  user_id: configNode?.dataset.key,
+};
+const enabled = Boolean(
+  configNode &&
+  configNode.content === location.origin &&
+  Object.values(emailConfig).every(Boolean),
+);
 if (enabled) {
   required(letter.querySelector("summary")).textContent = "Write a message";
+  required(note.querySelector("fieldset")).disabled = false;
   sendButton.disabled = false;
   required(note.querySelector("#availability")).textContent =
-    "Your message will be delivered using EmailJS.";
+    "EmailJS processes your name, email and message to contact me. Please omit sensitive information.";
 }
 if (!enabled)
   for (const field of note.querySelectorAll<
@@ -363,7 +375,16 @@ note.onsubmit = async (event) => {
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...emailConfig, template_params: fields }),
+        body: JSON.stringify({
+          ...emailConfig,
+          template_params: {
+            from_name: fields.from_name,
+            from_email: fields.from_email,
+            message: [fields.subject, fields.company, fields.message]
+              .filter(Boolean)
+              .join("\n\n"),
+          },
+        }),
         signal: AbortSignal.timeout(12000),
       },
     );

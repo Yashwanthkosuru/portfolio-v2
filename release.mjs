@@ -6,7 +6,10 @@ import {
   mkdirSync,
   existsSync,
   unlinkSync,
+  readdirSync,
+  lstatSync,
 } from "node:fs";
+import { createHash } from "node:crypto";
 const raw =
   process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
     ? ""
@@ -15,7 +18,7 @@ const origin = raw ? new URL(raw).origin : "";
 if (
   raw &&
   (!/^https:\/\/[a-z0-9.-]+\.[a-z]+\/?$/i.test(raw) ||
-    /yashwanth-a-kosuru\.com$/i.test(origin))
+    new URL(origin).hostname === "ybuy.yashwanth-a-kosuru.com")
 )
   throw Error("Use an approved HTTPS origin without path or credentials");
 const pages = [
@@ -31,12 +34,50 @@ const files =
   "mark.svg share.jpg Yashwanth_AK_Resume.pdf Learning.webp Rising.webp Tower.webp glory.webp insta.webp trophy.webp guide.svg room-0.webp room-1.webp room-2.webp room-3.webp site.css night.css polish.css refine.css theme.js studio.js manrope-LICENSE mono-LICENSE space-LICENSE manrope.woff2 mono.woff2 space.woff2".split(
     " ",
   );
+const expected =
+  "b2ddc842bfb5c9b16c205d7b320c31fe61efeee3b9f68a48e124f2871dd090cc";
+for (const dir of ["assets", "dist"]) {
+  if (
+    createHash("sha256")
+      .update(readFileSync(`${dir}/Yashwanth_AK_Resume.pdf`))
+      .digest("hex") !== expected
+  )
+    throw Error("R3 checksum mismatch");
+}
+const active =
+  process.env.VERCEL_ENV === "production" &&
+  process.env.EMAILJS_ENABLED === "true";
+const {
+  EMAILJS_SERVICE_ID: service,
+  EMAILJS_TEMPLATE_ID: template,
+  EMAILJS_PUBLIC_KEY: key,
+} = process.env;
+if (
+  active &&
+  (!origin ||
+    ![service, template, key].every((v) => v && /^[a-zA-Z0-9_-]+$/.test(v)))
+)
+  throw Error("EmailJS requires an approved origin and public settings");
 mkdirSync("public", { recursive: true });
+const permitted = new Set([
+  ...files,
+  ...pages.map((p) => `${p}.html`),
+  "robots.txt",
+  "sitemap.xml",
+]);
+for (const f of readdirSync("public"))
+  if (!permitted.has(f) || !lstatSync(`public/${f}`).isFile())
+    throw Error("Unexpected output file. Use a fresh build directory.");
 for (const f of files) copyFileSync(`dist/${f}`, `public/${f}`);
 const urls = [];
 for (const page of pages) {
   const file = `${page}.html`;
   let html = readFileSync(`dist/${file}`, "utf8");
+  if (active)
+    html = html.replace(
+      "</head>",
+      `<meta name="contact-settings" content="${origin}" data-service="${service}" data-template="${template}" data-key="${key}"></head>`,
+    );
   if (page === "404")
     html = html.replaceAll(/(href|src)="(?!#|https:|mailto:)/g, '$1="/');
   else if (origin) {

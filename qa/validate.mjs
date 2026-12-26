@@ -8,12 +8,59 @@ const conf = JSON.parse(read("vercel.json"));
 const test = "https://origin.invalid";
 const run = (env, site) =>
   execFileSync(process.execPath, ["release.mjs"], {
-    env: { ...process.env, VERCEL_ENV: env, SITE_ORIGIN: site },
+    env: {
+      ...process.env,
+      VERCEL_ENV: env,
+      SITE_ORIGIN: site,
+      EMAILJS_ENABLED: "false",
+    },
     stdio: "pipe",
   });
 assert.throws(() => run("production", "http://invalid.local/path"));
 run("production", test);
 const doc = (f) => read("public/" + f, "utf8");
+const resume = "Yashwanth_AK_Resume.pdf";
+assert.deepEqual(read("public/" + resume), read("assets/" + resume));
+assert.deepEqual(read("dist/" + resume), read("assets/" + resume));
+assert.ok(
+  !readdirSync("public").some(
+    (f) =>
+      f.startsWith(".") ||
+      /\.(docx|ts|mjs|map|zip)$/.test(f) ||
+      (f.endsWith(".pdf") && f !== resume),
+  ),
+);
+assert.ok(!doc("index.html").includes("contact-settings"));
+assert.throws(() =>
+  execFileSync(process.execPath, ["release.mjs"], {
+    env: {
+      VERCEL_ENV: "production",
+      SITE_ORIGIN: test,
+      EMAILJS_ENABLED: "true",
+    },
+    stdio: "pipe",
+  }),
+);
+const dummy = {
+  EMAILJS_ENABLED: "true",
+  EMAILJS_SERVICE_ID: "service_demo",
+  EMAILJS_TEMPLATE_ID: "template_demo",
+  EMAILJS_PUBLIC_KEY: "demo",
+};
+for (const env of ["preview", "production"]) {
+  execFileSync(process.execPath, ["release.mjs"], {
+    env: { ...dummy, VERCEL_ENV: env, SITE_ORIGIN: test },
+    stdio: "pipe",
+  });
+  assert.equal(
+    doc("index.html").includes("contact-settings"),
+    env === "production",
+  );
+}
+run("production", test);
+console.log(
+  "R3 identity, deployment exclusions, disabled and mock configuration gates passed",
+);
 const pages = readdirSync("public").filter(
   (f) => f.endsWith(".html") && f !== "404.html",
 );
@@ -35,6 +82,12 @@ for (const page of pages) {
   ])
     assert.ok(html.includes(s), s);
   assert.ok(!html.includes("noindex"));
+  assert.equal(
+    (html.match(/href="Yashwanth_AK_Resume.pdf" download/g) || []).length,
+    2,
+  );
+  if (page === "index.html" || page === "ybuy.html")
+    assert.ok(html.includes('href="https://ybuy.yashwanth-a-kosuru.com/"'));
 }
 assert.ok(doc("404.html").includes("noindex"));
 console.log(

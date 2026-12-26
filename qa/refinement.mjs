@@ -78,12 +78,12 @@ for (const engine of [chromium, firefox, webkit]) {
     t.setDefaultTimeout(7500);
     await t.route("**/*", (route) => {
       if (!route.request().url().startsWith(base)) return route.abort();
-      if (route.request().url().endsWith("/studio.js"))
+      if (route.request().url() === base)
         return route.fulfill({
-          contentType: "text/javascript",
-          body: readFileSync("dist/studio.js", "utf8").replace(
-            'service_id: "", template_id: "", user_id: ""',
-            'service_id: "mock", template_id: "mock", user_id: "mock"',
+          contentType: "text/html",
+          body: readFileSync("dist/index.html", "utf8").replace(
+            "</head>",
+            `<meta name="contact-settings" content="${new URL(base).origin}" data-service="mock" data-template="mock" data-key="mock"></head>`,
           ),
         });
       return route.continue();
@@ -96,6 +96,14 @@ for (const engine of [chromium, firefox, webkit]) {
           JSON.parse(init.body).user_id !== "mock"
         )
           throw Error("unexpected call");
+        const values = JSON.parse(init.body).template_params;
+        if (
+          values.from_name !== "Preview visitor" ||
+          values.from_email !== "demo@example.invalid" ||
+          !values.message.includes("Demo only") ||
+          !values.message.includes("local mock submission")
+        )
+          throw Error("incorrect template mapping");
         window.calls++;
         await new Promise((r) => setTimeout(r, 450));
         return window.calls === 1

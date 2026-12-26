@@ -602,3 +602,19 @@ html:not(.ready) .correspondence .letter {
 .water {
   mask-image: linear-gradient(transparent, black 8%, black 90%, transparent);
 }
+
+.note fieldset {
+  display: contents;
+}
+.note fieldset:disabled {
+  display: none;
+}
+.note .notice:empty {
+  display: none;
+}
+.live-product {
+  display: inline-block;
+  margin: 14px 0;
+  color: var(--mint);
+  text-decoration: underline;
+}

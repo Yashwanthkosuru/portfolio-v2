@@ -1,29 +1,25 @@
 import { house, skyline, prizes, mail, headphones } from "./sprites.mjs";
 import { cpSync, writeFileSync } from "node:fs";
-import { chromium } from "playwright";
+
 import { stories } from "./stories.mjs";
 cpSync("assets", "dist", { recursive: true });
 import { strip } from "./world.mjs";
 writeFileSync("dist/guide.svg", strip);
 const email = "kosuruyashwanth@gmail.com";
 const contact = `<a href="mailto:${email}">${email}</a>`;
-const jobs =
-  "<h3>Full Stack Developer (Consultant)</h3><small>iGA Bahrain · Client engagement<br>May 2025 – Present</small><p>I own two services in a government modernisation programme and contribute across six others. My work ranges from Oracle migrations and GraphQL resolvers to Angular and React screens. I also mentor one junior developer.</p><h3>Digital Specialist Engineer</h3><small>Infosys<br>Sep 2021 – Apr 2025</small><p>I built telecom services in Java and Spring Boot and worked on federated GraphQL for e-commerce. I led a three-person development team, reviewed changes and presented our work to clients each sprint.</p>";
-const extra =
-  "<h3>Recognition &amp; training</h3><p>Rookie of the Year at Infosys. Recognised for cutting deployment time by 20% through Jenkins pipeline improvements.</p><p>Infosys Certified Java Developer and Spring Boot Developer · Salesforce Certified AI Associate</p><p>B.Tech in Electronics and Communication Engineering, Raghu Engineering College, 2021</p>";
 import { icon, paths } from "./graphics.mjs";
 const socials = `<a href="https://www.linkedin.com/in/yashwanth-a-kosuru/">LinkedIn</a><a href="https://github.com/Yashwanthkosuru">GitHub</a>`;
 const nav = `<header id="top" class="wrap"><a class="logo" href="index.html" aria-label="Yashwanth A Kosuru home"><img src="mark.svg" width="42" height="40" alt="">Yashwanth A Kosuru</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#systems">Stack</a><a href="index.html#about">Journey</a><a href="index.html#late">About</a><a href="#contact">Contact</a></nav><button class="theme js" aria-label="Switch to Daybreak">☀</button><a class="cv" href="Yashwanth_AK_Resume.pdf" download>CV ${icon("down")}</a></header>`;
-const letter = `<div class="wrap correspondence"><details class="letter js"><summary>Write a message · Preview</summary>
+const letter = `<div class="wrap correspondence"><details class="letter js"><summary>Email me</summary>
 <form class="note" method="post">
-<p id="availability">Preview only · Sending is disabled. Reach me directly at ${contact}.</p>
-<label>Name<input autocomplete="name" name="from_name" required maxlength="90" pattern=".*[^ ].*"></label>
+<p id="availability">Send your message directly to ${contact}.</p>
+<fieldset disabled><label>Name<input autocomplete="name" name="from_name" required maxlength="90" pattern=".*[^ ].*"></label>
 <label>Email<input type="email" name="from_email" required autocomplete="email" maxlength="254"></label>
 <label>Organisation (optional)<input name="company" autocomplete="organization" maxlength="120"></label>
 <label>Subject<input name="subject" required maxlength="140" pattern=".*[^ ].*"></label>
 <label class="wide">Message<textarea name="message" rows="4" maxlength="3000" required></textarea></label>
 <input name="website" hidden tabindex="-1" autocomplete="off" aria-label="Leave blank">
-<button type="submit" disabled class="button" aria-describedby="availability">Send message</button><p class="notice" role="status"></p></form></details>
+<button type="submit" disabled class="button" aria-describedby="availability">Send message</button></fieldset><p class="notice" role="status"></p></form></details>
 <div class="bye"><i class="guide" aria-hidden="true"></i><span>Thanks for stopping by. See you around!</span></div></div>`;
 const footer = `<footer id="contact"><div class="horizon">${skyline}</div><div class="wrap"><div><small>Open to relocation in Europe</small><h2>${mail} Let’s talk<span>.</span></h2><p>I’m looking for senior backend and full stack roles. Send me a little about your team and the problem you’re solving.</p></div><div class="reach"><div>${icon("mail")} ${contact} <button class="copy js" aria-label="Copy email address">${icon("copy")}</button></div><output></output><nav aria-label="Social profiles">${socials}<a href="Yashwanth_AK_Resume.pdf" download>Download CV ↓</a></nav></div></div>${letter}<div class="wrap end">Yashwanth A Kosuru · Manama, Bahrain<a href="#top">Back to top ↑</a></div></footer>`;
 /** @param {string} file @param {string} title @param {string} desc @param {string} body */
@@ -51,6 +47,8 @@ const hero = `<section class="hero"><div class="wrap intro"><div class="hello"><
 <img src="room-0.webp" width="764" height="508" fetchpriority="high" alt="Pixel illustration of a late-night desk above a fictional European town">${air}<i class="steam"></i>
 <a class="spot monitor" href="#compare" aria-label="Try YBuy · product discovery">${icon("plus")}</a>
 </div></section>`;
+const productAddress = "https://ybuy.yashwanth-a-kosuru.com/";
+const productLink = `<a class="live-product" href="${productAddress}">Visit YBuy ↗</a>`;
 const lab = `<div class="lab" id="compare" tabindex="-1" role="region" aria-label="Illustrative product discovery" data-choice="0"><div class="labtop"><strong>Y<span>Buy</span></strong><small>Illustrative demo</small></div><label class="category js">Shopping for<select aria-label="Product category"><option>Headphones</option><option>Cameras</option></select></label><div class="product">${headphones}<svg aria-hidden="true" class="camera" viewBox="0 0 32 26" shape-rendering="crispEdges"><path fill="#150f32" d="M1 6H9V3H21V6H31V24H1Z"/><path fill="#ec8748" d="M3 8H29V21H3Z"/><path fill="#ffda88" d="M4 9H9V11H4ZM23 10H28V12H23Z"/><circle cx="16" cy="15" r="8" fill="#372758"/><circle cx="16" cy="15" r="5" fill="#867be0"/><path d="M14 12h3v2h-3Z" fill="white"/></svg><div><small>Top pick</small><h3 data-model>Range</h3><b data-price>€120</b><p data-spec>48 h battery · 280 g</p></div></div>
 <div class="chooser"><b>What matters most?</b><div class="switch js" role="group" aria-label="Choose a headphone priority"><button aria-pressed="true">Battery</button><button aria-pressed="false">Weight</button><button aria-pressed="false">Price</button></div>
 <label class="bonus js"><input type="checkbox"> <span>Bonus for staying under €130</span></label><p data-why aria-live="polite">Range lasts 18 hours longer than Air, but weighs 100 g more.</p><div class="ranking js" role="group" aria-live="polite" aria-label="Ranked by priority"></div></div>
@@ -98,7 +96,7 @@ function flow(i) {
     .join("")}</div><p>${flows[i][4]}</p></div>`;
 }
 const work = `<section class="work light" id="work"><div class="wrap"><small class="eyebrow">01 / At the workbench</small><h2>Selected work<span>.</span></h2>
-<div class="feature">${lab}<div class="copyblock"><small>Personal project · YBuy</small><h3>YBuy · From preferences to a shortlist</h3><p>I built YBuy end to end for any product category. It asks different questions for each one, checks PostgreSQL first and uses AI to fill gaps. My code scores the fit and explains the ranking.</p><p>Choose a category, then change a priority to rerank three fictional products. This demo runs locally.</p><a href="ybuy.html">Explore YBuy ${icon("arrow")}</a></div></div>
+<div class="feature">${lab}<div class="copyblock"><small>Personal project · YBuy</small><h3>YBuy · From preferences to a shortlist</h3><p>I built YBuy end to end for any product category. It asks different questions for each one, checks PostgreSQL first and uses AI to fill gaps. My code scores the fit and explains the ranking.</p><p>Choose a category, then change a priority to rerank three fictional products. This demo runs locally.</p><a href="ybuy.html">Explore YBuy ${icon("arrow")}</a>${productLink}</div></div>
 <div class="feature reverse">${chart}<div class="copyblock"><small>GraphQL · Listing API</small><h3>Finding 30 seconds in a slow query.</h3><p>In test, the listing worked. At production scale it timed out. I narrowed the data returned, changed joins where safe and added indexes without breaking reporting.</p><a href="listing.html">Follow the optimisation ${icon("arrow")}</a></div></div>
 <div class="eng"><div><small>Production systems</small><h3>Behind the screens.</h3><p>Three problems I’ve worked on, from migrating government workflows to recovering failed orders.</p><div class="shortcuts"><a href="migration.html">Migration ↗</a><a href="federation.html">GraphQL ↗</a><a href="orders.html">Orders ↗</a></div></div><div class="projects">${flows.map(([id], i) => `<details ${i === 0 ? "open" : ""}><summary>${["Serverless migration", "Federated GraphQL", "Event-driven orders"][i]}${icon("plus")}</summary>${flow(i)}<a href="${id}.html">Explore the case ${icon("arrow")}</a></details>`).join("")}</div></div></div></section>`;
 const stack = `<section id="systems"><div class="wrap"><small class="eyebrow">02 / The service district</small><h2>Follow a request<span>.</span></h2><p>Java, Spring Boot, Node.js, GraphQL, PostgreSQL and AWS. Choose a building to see how I’ve used each layer across different systems.</p>
@@ -126,7 +124,7 @@ stories.forEach(([id, tag, name, tools, intro, ...parts], i) => {
     id,
     name,
     intro,
-    `<article><div class="wrap case"><div><a href="index.html#work">← All work</a><div class="filemark">${house([2, 3, 1, 3, 0][i])} <b>Field notes / 0${i + 1}</b></div><small>${tag}</small><h1>${name}</h1><p>${intro}</p><small>${tools}</small></div><div>${i === 4 ? lab : i === 0 ? chart : flow(i - 1)}${i === 3 ? '<div class="lanes"><p>Request → Circuit breaker → Response or fallback</p><p>Failed order → Kafka → Retry</p></div>' : ""}</div></div>
+    `<article><div class="wrap case"><div><a href="index.html#work">← All work</a><div class="filemark">${house([2, 3, 1, 3, 0][i])} <b>Field notes / 0${i + 1}</b></div><small>${tag}</small><h1>${name}</h1><p>${intro}</p><small>${tools}</small>${id === "ybuy" ? productLink : ""}</div><div>${i === 4 ? lab : i === 0 ? chart : flow(i - 1)}${i === 3 ? '<div class="lanes"><p>Request → Circuit breaker → Response or fallback</p><p>Failed order → Kafka → Retry</p></div>' : ""}</div></div>
 <div class="light"><div class="reading"><div class="ownership"><small>My contribution</small><p>${ownership}</p></div>${parts
       .map((part, n) => {
         const [title, p] = part.split("|");
@@ -144,23 +142,4 @@ page(
   '<div class="wrap"><h1>Page missing</h1><a class="button" href="index.html">Return home</a></div>',
 );
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME });
-const pdf = await browser.newPage();
-await pdf.setContent(
-  `<style>body{font:11pt/1.36 Arial;color:#172232;margin:42px}h1,h2,a{color:#163eb9}h1,h2,h3,p{margin:9px 0}h2{font-size:14pt;border-bottom:1px solid}small{font-size:10pt}h3{font-size:12pt}</style><h1>Atchuth Yashwanth Kosuru</h1><b>Software Engineer · Backend & Full Stack · 5+ years</b><p>Manama, Bahrain · Open to European relocation<br>${contact} · ${socials.replace("</a><a", "</a> · <a")}</p><h2>Experience</h2>${jobs}<h2>Selected contributions</h2><p><b>iGA</b> · Cut listing API response time from 40+ seconds to about 10 through query changes, indexes and schema improvements. Migrated Java services to Node.js on AWS Lambda, using PostgreSQL, GraphQL and SQS.</p><p><b>Infosys</b> · Independently designed and implemented a production GraphQL authorisation co-processor. Owned two subgraphs. Implemented Kafka retries for telecom orders and deployed microservices to EKS.</p><p><b>YBuy · Personal</b> · Built a React and Node.js product discovery tool using PostgreSQL and OpenAI, with application-owned ranking and explanations.</p><h2>Tools and education</h2><p>Java, TypeScript, JavaScript, SQL, Python (scripting), AWS, GCP, Docker, Kubernetes, GitHub Actions, Jest, JUnit, OpenTelemetry</p>${extra}`,
-);
-await pdf.pdf({ path: "dist/Yashwanth_AK_Resume.pdf", format: "A4", tagged: true });
-import { pathToFileURL } from "node:url";
-const card = await browser.newPage({
-  viewport: { width: 1200, height: 630 },
-  reducedMotion: "reduce",
-});
-await card.goto(pathToFileURL("dist/index.html").href);
-await card.addStyleTag({
-  content:
-    "header,.hello,.actions,.place,.weather,.spot,.intro p,main>section:not(:first-child),footer{display:none!important}.hero,.intro{height:630px!important;min-height:0!important;padding:0!important}.intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.scene{width:940px!important;right:-170px!important}.intro h1{font-size:83px!important}",
-});
-await card.evaluate(() => document.fonts.ready);
-await card.screenshot({ path: "dist/share.jpg", quality: 91 });
 writeFileSync("dist/robots.txt", "User-agent: *\nDisallow: /\n");
-await browser.close();
