@@ -47,6 +47,18 @@ const dummy = {
   EMAILJS_TEMPLATE_ID: "template_demo",
   EMAILJS_PUBLIC_KEY: "demo",
 };
+for (const mode of ["preview", "production"]) {
+  execFileSync(process.execPath, ["release.mjs"], {
+    env: { ...dummy, VERCEL_ENV: mode, EMAILJS_ORIGIN: test },
+    stdio: "pipe",
+  });
+  assert.equal(
+    doc("index.html").includes("contact-settings"),
+    mode === "production",
+  );
+  assert.ok(doc("index.html").includes("noindex"));
+  assert.ok(!existsSync("public/sitemap.xml"));
+}
 for (const env of ["preview", "production"]) {
   execFileSync(process.execPath, ["release.mjs"], {
     env: { ...dummy, VERCEL_ENV: env, SITE_ORIGIN: test },

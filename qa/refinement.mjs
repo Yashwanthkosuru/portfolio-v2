@@ -99,6 +99,8 @@ for (const engine of [chromium, firefox, webkit]) {
         const values = JSON.parse(init.body).template_params;
         if (
           values.from_name !== "Preview visitor" ||
+          values.email !== values.from_email ||
+          values.to_name !== "Yashwanth" ||
           values.from_email !== "demo@example.invalid" ||
           !values.message.includes("Demo only") ||
           !values.message.includes("local mock submission")

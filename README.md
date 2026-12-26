@@ -28,9 +28,9 @@ The build compiles studio.ts and generates the seven HTML files, guide and stati
 
 With delivery off, visitors can email the owner directly. No form input is collected. The confirmed YBuy URL is linked separately on the homepage and case page. No YBuy source is required.
 
-To activate EmailJS, verify the service, public key, template, fixed owner recipient, reply-to mapping, allowed production origin, provider abuse controls and quota in the owner account. The original template uses from_name, from_email and message. Subject and optional organisation are folded into the message. Use escaped template variables and never let the visitor set the recipient. Configure service-side spam protection. The honeypot, cooldown and in-flight lock are supplementary. If a CAPTCHA is required, integrate and test it before activation.
+Verify the fixed recipient, no extra recipients, reply-to and abuse controls before activation. The template uses from_name, from_email, to_name and message. Reply To uses email. Subject and optional company are included in message. The client checks the exact origin, a honeypot, duplicate submissions and a cooldown. These checks cannot enforce provider-side restrictions. Domain allowlisting may require a paid plan.
 
-Only after verification set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY and EMAILJS_ENABLED=true in Production alongside SITE_ORIGIN. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits connections only to the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
+Set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_ENABLED=true and EMAILJS_ORIGIN to the exact HTTPS production origin without a trailing slash. Preview builds omit these settings from output. Leave SITE_ORIGIN empty during noindex testing. When indexing is approved set SITE_ORIGIN to the same origin. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits connections only to the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
 
 ## Verify
 

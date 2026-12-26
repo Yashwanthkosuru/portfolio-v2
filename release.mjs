@@ -44,6 +44,8 @@ for (const dir of ["assets", "dist"]) {
   )
     throw Error("R3 checksum mismatch");
 }
+// The test site can accept messages without opting into indexing.
+const mailOrigin = process.env.EMAILJS_ORIGIN?.trim() || origin;
 const active =
   process.env.VERCEL_ENV === "production" &&
   process.env.EMAILJS_ENABLED === "true";
@@ -54,7 +56,9 @@ const {
 } = process.env;
 if (
   active &&
-  (!origin ||
+  (!/^https:\/\/[a-z0-9.-]+\.[a-z]+$/i.test(mailOrigin) ||
+    new URL(mailOrigin).origin !== mailOrigin ||
+    (origin && mailOrigin !== origin) ||
     ![service, template, key].every((v) => v && /^[a-zA-Z0-9_-]+$/.test(v)))
 )
   throw Error("EmailJS requires an approved origin and public settings");
@@ -76,7 +80,7 @@ for (const page of pages) {
   if (active)
     html = html.replace(
       "</head>",
-      `<meta name="contact-settings" content="${origin}" data-service="${service}" data-template="${template}" data-key="${key}"></head>`,
+      `<meta name="contact-settings" content="${mailOrigin}" data-service="${service}" data-template="${template}" data-key="${key}"></head>`,
     );
   if (page === "404")
     html = html.replaceAll(/(href|src)="(?!#|https:|mailto:)/g, '$1="/');

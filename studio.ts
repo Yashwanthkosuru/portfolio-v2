@@ -324,7 +324,7 @@ letter.ontoggle = () => {
 const note = required(document.querySelector<HTMLFormElement>(".note"));
 const sendButton = required(note.querySelector("button"));
 const statusLine = required(note.querySelector(".notice"));
-// Empty until the owner verifies the template, allowed origins and spam controls.
+// Production-only configuration. Preview builds retain the direct email link.
 const configNode = document.querySelector<HTMLMetaElement>(
   'meta[name="contact-settings"]',
 );
@@ -343,7 +343,7 @@ if (enabled) {
   required(note.querySelector("fieldset")).disabled = false;
   sendButton.disabled = false;
   required(note.querySelector("#availability")).textContent =
-    "EmailJS processes your name, email and message to contact me. Please omit sensitive information.";
+    "EmailJS processes your contact details, subject and message to contact me. Please omit sensitive information.";
 }
 if (!enabled)
   for (const field of note.querySelectorAll<
@@ -380,6 +380,8 @@ note.onsubmit = async (event) => {
           template_params: {
             from_name: fields.from_name,
             from_email: fields.from_email,
+            email: fields.from_email,
+            to_name: "Yashwanth",
             message: [fields.subject, fields.company, fields.message]
               .filter(Boolean)
               .join("\n\n"),
