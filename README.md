@@ -1,3 +1,5 @@
+[V2.2 setup, safety, district architecture and tests](V22.md)
+
 [V2.1 review, import and optional AI configuration](V21.md)
 
 # Yashwanth A Kosuru • portfolio
@@ -28,18 +30,18 @@ The build compiles studio.ts and generates the seven HTML files, guide and stati
 
 ## Contact
 
-With delivery off, visitors can email the owner directly. No form input is collected. The confirmed YBuy URL is linked separately on the homepage and case page. No YBuy source is required.
+With delivery off, visitors can email the owner directly. No form input is collected. The YBuy demo and case remain local until the external destination is verified. No YBuy source is required.
 
 Verify the fixed recipient, no extra recipients, reply-to and abuse controls before activation. The template uses from_name, from_email, to_name and message. Reply To uses email. Subject and optional company are included in message. The client checks the exact origin, a honeypot, duplicate submissions and a cooldown. These checks cannot enforce provider-side restrictions. Domain allowlisting may require a paid plan.
 
-Set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_ENABLED=true and EMAILJS_ORIGIN to the exact HTTPS production origin without a trailing slash. Preview builds omit these settings from output. Leave SITE_ORIGIN empty during noindex testing. When indexing is approved set SITE_ORIGIN to the same origin. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits connections only to the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
+Set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_ENABLED=true and EMAILJS_ORIGIN to the exact HTTPS production origin without a trailing slash. Preview builds omit these settings from output. Leave SITE_ORIGIN empty during noindex testing. When indexing is approved set SITE_ORIGIN to the same origin. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits same-origin requests and the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
 
 ## Verify
 
 Run npm run typecheck, npm run lint, npm run build and npm audit. Install test browsers locally with npx playwright install chromium firefox webkit. Use a disposable checkout for regression tests because the existing qa folder contains historical screenshots that the tests replace.
 
-- With npm run preview running, run npm test in another terminal.
-- Serve dist on loopback port 4174 in place of 4173 and run npm run test:refinement for Daybreak and mocked contact states.
+- Serve dist on loopback port 48173 and run npm test in another terminal.
+- Serve dist on loopback port 48174 in place of 48173 and run npm run test:refinement for Daybreak and mocked contact states.
 - Run npm run test:hosting for the local production and preview simulation. It rewrites public in test mode. Rebuild afterwards.
 - Biome reports descending selector specificity in assets/refine.css around the field controls, Daybreak overrides and responsive rules. These layered selectors are retained to preserve the approved cascade. Check both themes, keyboard focus, the gallery and the contact fallback before changing their order.
 

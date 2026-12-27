@@ -3,7 +3,7 @@ import { writeFileSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { stories } from "./stories.mjs";
 import { AxeBuilder } from "@axe-core/playwright";
-const base = "http://127.0.0.1:4173/";
+const base = "http://127.0.0.1:48173/";
 const results = [],
   errors = [];
 for (const engine of [chromium, firefox, webkit]) {
@@ -215,29 +215,21 @@ for (const engine of [chromium, firefox, webkit]) {
         .evaluate((e) => getComputedStyle(e).animationPlayState),
       "paused",
     );
-    assert.equal(
-      await page
-        .locator(".snow")
-        .first()
-        .evaluate((e) => getComputedStyle(e).animationPlayState),
-      "paused",
-    );
+    const snow = page.locator("canvas.snow");
+    await snow.scrollIntoViewIfNeeded();
+    const snapshot = () =>
+      snow.evaluate((e) => /** @type {HTMLCanvasElement} */ (e).toDataURL());
+    const frozen = await snapshot();
+    await page.waitForTimeout(200);
+    assert.ok(frozen === (await snapshot()), "snow kept moving during pause");
     await use(".weather");
-    assert.equal(
-      await page
-        .locator(".snow")
-        .first()
-        .evaluate((e) => getComputedStyle(e).animationPlayState),
-      "running",
-    );
+    await page.waitForTimeout(380);
+    assert.ok(frozen !== (await snapshot()), "snow did not resume");
     await page.emulateMedia({ reducedMotion: "reduce" });
-    assert.equal(
-      await page
-        .locator(".snow")
-        .first()
-        .evaluate((e) => getComputedStyle(e).animationName),
-      "none",
-    );
+    await page.waitForTimeout(120);
+    const quiet = await snapshot();
+    await page.waitForTimeout(200);
+    assert.ok(quiet === (await snapshot()), "reduced motion");
     for (const s of [".lab", ".gallery", ".track"]) {
       const count = s === ".track" ? 5 : 3;
       for (let i = 1; i <= count; i++) {
@@ -320,7 +312,7 @@ for (const engine of [chromium, firefox, webkit]) {
       .locator(".spot")
       .first()
       .evaluate((e) => getComputedStyle(e).animationName),
-    "ping",
+    "none",
   );
   await page.screenshot({ path: `qa/hover-${engine.name()}.png` });
   await page.locator(".lab button").nth(1).click();
@@ -341,7 +333,7 @@ for (const engine of [chromium, firefox, webkit]) {
   await page.goto(new URL("./dist/index.html", import.meta.url).href);
   await page.locator(".lab button").nth(2).click();
   assert.equal(await page.locator("[data-model]").textContent(), "Core");
-  await page.locator('a[href="ybuy.html"]').click();
+  await page.locator('.copyblock a[href="ybuy.html"]').click();
   await page.waitForURL("**/ybuy.html");
   await page.locator("article a").first().click();
   await page.waitForURL("**/index.html#work");
@@ -368,7 +360,7 @@ for (const engine of [chromium, firefox, webkit]) {
   console.log("Intentionally missing hero image retained navigation");
   assert.equal(await plain.locator(".layer:visible").count(), 5);
   assert.equal(await plain.locator("figure:visible").count(), 3);
-  await plain.locator("a[href='listing.html']").click();
+  await plain.locator(".copyblock a[href='listing.html']").click();
   await plain.waitForURL("**/listing.html");
   console.log("Static fallback passed");
   await browser.close();
