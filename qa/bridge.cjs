@@ -41,10 +41,17 @@ const fs = require("node:fs");
     await p.getByText("Mock response", { exact: false }).waitFor();
     assert.equal(requests.length, 2);
     for (const req of requests) {
-      assert.deepEqual(Object.keys(req), ["ids"]);
-      assert.equal(req.ids[0], "product");
-      assert(!JSON.stringify(req).includes("canary"));
+      assert.deepEqual(req, { question: "What is YBuy? canary", previous: "" });
     }
+    await p.fill("#question", "How does it work?");
+    await p.press("#question", "Enter");
+    await p.waitForFunction(
+      () => document.querySelectorAll(".conversation a").length >= 3,
+    );
+    assert.deepEqual(requests[2], {
+      question: "How does it work?",
+      previous: "What is YBuy? canary",
+    });
     await p.keyboard.press("Escape");
     await p.evaluate(() => {
       window.portfolioInterests = {
@@ -63,7 +70,7 @@ const fs = require("node:fs");
       assert((await p.textContent(".tune")).includes(v));
     }
     console.log(
-      "Mock HTTPS fallback, retry, generated reply, ID-only transport and three configured interest controls passed.",
+      "Mock HTTPS fallback, retry, generated reply, question and single follow-up context and three configured interest controls passed.",
     );
   } finally {
     await b.close();

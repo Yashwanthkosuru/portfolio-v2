@@ -25,8 +25,12 @@ global.fetch = async (url, init) => {
   calls++;
   const body = JSON.parse(init.body);
   assert.equal(body.store, false);
-  assert.equal(JSON.parse(body.input).evidence[0], topics[0].text);
-  assert(!init.body.includes("visitor-canary"));
+  assert.equal(
+    JSON.parse(body.input).evidence[0],
+    topics.find((t) => t.id === "federation").text,
+  );
+  assert.equal(JSON.parse(body.input).question, "How did he design it?");
+  assert.equal(JSON.parse(body.input).previous, "GraphQL federation");
   if (calls === 2) throw Error("offline");
   return {
     ok: true,
@@ -81,11 +85,15 @@ const invoke = async (body, expected, opts = {}) => {
 };
 (async () => {
   process.env.MINI_ENABLED = "false";
-  const valid = { ids: ["federation"] };
+  const valid = {
+    question: "How did he design it?",
+    previous: "GraphQL federation",
+  };
   assert.equal((await invoke(valid, 200)).mode, "faq");
   Object.assign(process.env, {
     VERCEL_ENV: "production",
     MINI_ENABLED: "true",
+    MINI_CONTROLS_APPROVED: "true",
     MINI_PROVIDER_KEY: "mock-only",
     MINI_ORIGIN: origin,
   });

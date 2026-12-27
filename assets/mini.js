@@ -4,7 +4,15 @@
     intro = log.firstElementChild,
     form = modal.querySelector("form"),
     input = form.querySelector("input");
-  let pending;
+  let pending,
+    previous = "";
+  const friend = document.querySelector(".friend");
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.open) {
+      e.preventDefault();
+      modal.close();
+    }
+  });
   function say(text, style = "") {
     const p = document.createElement("p");
     p.textContent = text;
@@ -14,7 +22,12 @@
     return p;
   }
   document.querySelector(".friend").onclick = () => {
-    modal.showModal();
+    if (modal.open) {
+      modal.close();
+      return;
+    }
+    if (matchMedia("(min-width:900px)").matches) modal.show();
+    else modal.showModal();
     modal.dataset.pose = "nod";
     input.focus();
   };
@@ -22,6 +35,8 @@
   modal.onclose = () => {
     pending?.abort();
     pending = null;
+    previous = "";
+    friend.focus({ preventScroll: true });
     log.replaceChildren(intro);
     form.reset();
     form.querySelector("button").disabled = false;
@@ -44,9 +59,15 @@
     document.querySelector('meta[name="mini-enabled"]');
   if (online)
     modal.querySelector(".privacy").textContent =
-      "Only matching portfolio topics go to the AI service. Your wording stays here. Close to clear.";
+      "AI mode sends your question and up to one prior question to this site and OpenAI. Avoid sensitive details. Closing clears local chat.";
   async function answer(q, signal) {
-    const matches = findTopics(q, publicTopics);
+    const context =
+      /\b(it|that|those|there|this|its|they|them|his contribution|his role|how so|tell me more)\b/i.test(
+        q,
+      )
+        ? previous
+        : "";
+    const matches = findTopics(q, publicTopics, context);
     if (!matches.length)
       return {
         text: "I don’t have a verified answer for that. Try a project or ask Yashwanth directly.",
@@ -54,12 +75,13 @@
       };
     const first = matches[0];
     const local = { text: first.text, source: first };
+    if (!context && first.id !== "contact") previous = q;
     if (!online || first.id === "contact") return local;
     try {
       const response = await fetch("/api/mini", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ids: matches.map((t) => t.id) }),
+        body: JSON.stringify({ question: q, previous: context }),
         signal: AbortSignal.any([signal, AbortSignal.timeout(8500)]),
       });
       if (!response.ok) return { ...local, retry: response.status >= 500 };
@@ -69,7 +91,11 @@
         typeof result.text === "string" &&
         result.text
       )
-        return { text: result.text, ai: true, source: first };
+        return {
+          text: result.text,
+          ai: true,
+          source: publicTopics.find((t) => t.id === result.source) || first,
+        };
       return local;
     } catch {
       return { ...local, retry: true };

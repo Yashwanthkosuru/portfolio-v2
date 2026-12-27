@@ -80,6 +80,7 @@ for (const page of pages) {
   if (
     page === "index" &&
     process.env.MINI_ENABLED === "true" &&
+    process.env.MINI_CONTROLS_APPROVED === "true" &&
     process.env.MINI_ORIGIN &&
     process.env.MINI_PROVIDER_KEY &&
     process.env.VERCEL_ENV === "production"

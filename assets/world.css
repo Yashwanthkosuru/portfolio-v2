@@ -931,3 +931,6 @@ html:not(.ready) .borough {
 .borough .traces button:hover {
   border-color: currentColor;
 }
+.skip:not(:focus) {
+  clip-path: inset(100%);
+}
