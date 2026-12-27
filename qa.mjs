@@ -217,7 +217,7 @@ for (const engine of [chromium, firefox, webkit]) {
     );
     assert.equal(
       await page
-        .locator(".winter i")
+        .locator(".snow")
         .first()
         .evaluate((e) => getComputedStyle(e).animationPlayState),
       "paused",
@@ -225,7 +225,7 @@ for (const engine of [chromium, firefox, webkit]) {
     await use(".weather");
     assert.equal(
       await page
-        .locator(".winter i")
+        .locator(".snow")
         .first()
         .evaluate((e) => getComputedStyle(e).animationPlayState),
       "running",
@@ -233,13 +233,13 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(
       await page
-        .locator(".winter i")
+        .locator(".snow")
         .first()
         .evaluate((e) => getComputedStyle(e).animationName),
       "none",
     );
     for (const s of [".lab", ".gallery", ".track"]) {
-      const count = s === ".track" ? 4 : 3;
+      const count = s === ".track" ? 5 : 3;
       for (let i = 1; i <= count; i++) {
         const n = i % count;
         await use(`${s} button`, n);
@@ -352,7 +352,7 @@ for (const engine of [chromium, firefox, webkit]) {
   await plain.goto(base);
   assert.equal(
     await plain
-      .locator(".winter i")
+      .locator(".snow")
       .first()
       .evaluate((e) => getComputedStyle(e).animationName),
     "none",
@@ -366,7 +366,7 @@ for (const engine of [chromium, firefox, webkit]) {
   await missing.locator(".actions a").first().click();
   await missing.waitForURL("**#work");
   console.log("Intentionally missing hero image retained navigation");
-  assert.equal(await plain.locator(".layer:visible").count(), 4);
+  assert.equal(await plain.locator(".layer:visible").count(), 5);
   assert.equal(await plain.locator("figure:visible").count(), 3);
   await plain.locator("a[href='listing.html']").click();
   await plain.waitForURL("**/listing.html");

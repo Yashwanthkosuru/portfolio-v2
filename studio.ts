@@ -124,12 +124,6 @@ choose(".gallery button", (i) =>
     f.hidden = i !== n;
   }),
 );
-choose(".track button", (i) => {
-  document.documentElement.style.setProperty("--stop", String(i));
-  document.querySelectorAll<HTMLElement>(".layer").forEach((f, n) => {
-    f.hidden = i !== n;
-  });
-});
 const copy = required(document.querySelector<HTMLButtonElement>(".copy"));
 copy.onclick = async () => {
   const link = required(document.querySelector<HTMLAnchorElement>(".reach a"));

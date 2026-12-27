@@ -114,7 +114,7 @@ async function inspect(engine, width) {
     assert(await q(".hot").count());
     await q(".weather").click();
     assert(
-      await q(".winter i")
+      await q(".snow")
         .first()
         .evaluate((e) => getComputedStyle(e).animationPlayState === "paused"),
     );
