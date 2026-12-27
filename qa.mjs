@@ -3,7 +3,8 @@ import { writeFileSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { stories } from "./stories.mjs";
 import { AxeBuilder } from "@axe-core/playwright";
-const base = "http://127.0.0.1:48173/";
+const base =
+  "http://127.0.0.1:" + (process.env.PORTFOLIO_QA_PORT ?? "48173") + "/";
 const results = [],
   errors = [];
 for (const engine of [chromium, firefox, webkit]) {

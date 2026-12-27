@@ -60,7 +60,7 @@
     friend.classList.toggle("resume", minimized);
     friend.focus({ preventScroll: true });
   };
-  const bubble = friend.querySelector("span");
+  const bubble = friend.parentElement.querySelector("span");
   function compact() {
     bubble.hidden = true;
   }
@@ -161,6 +161,17 @@
             ? "index.html" + result.source.url
             : result.source.url;
         a.textContent = result.source.label + " ↗";
+        if (
+          document
+            .querySelector(".logo")
+            .getAttribute("href")
+            .startsWith("/") &&
+          !a.getAttribute("href").startsWith("#")
+        )
+          a.href = new URL(
+            a.getAttribute("href"),
+            document.querySelector(".logo").href,
+          ).href;
         a.onclick = () => modal.close();
         reply.append(a);
       }

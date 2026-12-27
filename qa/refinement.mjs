@@ -2,7 +2,8 @@ import { chromium, firefox, webkit } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-const base = "http://127.0.0.1:48174/";
+const base =
+  "http://127.0.0.1:" + (process.env.PORTFOLIO_DAY_PORT ?? "48174") + "/";
 const issues = [];
 const pages = [
   "index",

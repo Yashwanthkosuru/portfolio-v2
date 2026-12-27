@@ -8,8 +8,8 @@ html body .wrap:not(.intro) {
   max-width: none;
   margin-inline: auto;
 }
-html body #top.wrap,
-html body:has(.hero) #top.wrap {
+html body #masthead.wrap,
+html body:has(.hero) #masthead.wrap {
   position: fixed;
   inset: 0 0 auto;
   z-index: 30;
@@ -22,8 +22,8 @@ html body:has(.hero) #top.wrap {
   background: #10102ac9;
   box-shadow: 0 1px #dcc5ee12;
 }
-html.day body #top.wrap,
-html.day body:has(.hero) #top.wrap {
+html.day body #masthead.wrap,
+html.day body:has(.hero) #masthead.wrap {
   background: #fff1dcd9;
   box-shadow: 0 1px #65341c24;
 }
@@ -60,7 +60,7 @@ body .hero {
   html body .hero .scene {
     left: 50%;
     top: 50%;
-    width: max(100vw, min(200vh, 125vw));
+    width: max(100vw, min(calc(200vh - 140px), 128vw));
     height: auto;
     aspect-ratio: 2;
     transform: translate(-50%, -50%);
@@ -71,7 +71,7 @@ body .hero {
       90deg,
       #0d0c27d9 0%,
       #10102bea 18%,
-      #14122ec9 32%,
+      #14122ee5 34%,
       #19122f59 40%,
       transparent 49%
     );
@@ -81,7 +81,7 @@ body .hero {
       90deg,
       #ffe7cadb,
       #ffeed6ef 18%,
-      #ffeacfd9 32%,
+      #ffeacfec 34%,
       #ffe2bf45 42%,
       transparent 49%
     );
@@ -129,7 +129,7 @@ body .hero {
   :root {
     --bar: 100px;
   }
-  html body #top.wrap {
+  html body #masthead.wrap {
     gap: 3px 9px;
     align-content: center;
   }
@@ -191,7 +191,7 @@ html .companion .guide {
   filter: drop-shadow(0 2px 2px #130e30);
   pointer-events: auto;
 }
-.companion .friend span {
+.companion > span {
   position: absolute;
   bottom: 100%;
   left: 12px;
@@ -472,4 +472,88 @@ body .downtime .languages strong {
   .chapter {
     transition: none;
   }
+}
+@media (min-width: 1000px) {
+  html body .hero .scene {
+    top: calc(50% + 35px);
+    mask-image: linear-gradient(#000 95%, transparent);
+  }
+  html.day body .hero {
+    background: linear-gradient(#efd0a5 65%, #634338 96%, #3c2e3b);
+  }
+  html body .hero .intro.wrap {
+    width: 31%;
+  }
+  html body .hero .scene .panorama {
+    opacity: 0.69;
+  }
+  html body .hero .scene .snow {
+    mask-image: linear-gradient(90deg, #0006, #0006 35%, #000 49%);
+  }
+  html body .hero .scene:after {
+    background: linear-gradient(
+      90deg,
+      #0d0c27d4,
+      #10102bec 18%,
+      #14122ef2 34%,
+      #19122f66 42%,
+      transparent 49%
+    );
+  }
+  html.day body .hero .scene:after {
+    background: linear-gradient(
+      90deg,
+      #ffe7cadb,
+      #ffeed6ef 19%,
+      #ffeacff0 34%,
+      #ffe2bf65 43%,
+      transparent 50%
+    );
+  }
+}
+@media (min-width: 1000px) and (max-width: 1180px) {
+  html body .hero .scene {
+    left: 48%;
+  }
+  .hero .intro .actions {
+    gap: 10px;
+  }
+  .hero .intro .button {
+    padding-inline: 12px;
+  }
+}
+html body .hero .intro .weather {
+  margin-bottom: 8px;
+}
+body #mini .head button {
+  padding: 4px 9px;
+}
+body #mini .head {
+  min-width: 0;
+}
+body #mini .head div {
+  min-width: 0;
+}
+body #mini .head small {
+  display: block;
+}
+#mini .ideas button {
+  padding-inline: 9px;
+}
+@media (max-width: 500px) {
+  body .companion .friend {
+    background: #161632cc;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px #0003;
+  }
+  body #mini .head {
+    gap: 6px;
+  }
+  body .companion:not(:focus-within) {
+    opacity: 0.91;
+  }
+}
+
+html:not(.ready) .companion {
+  display: none;
 }

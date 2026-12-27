@@ -245,7 +245,7 @@
   document.addEventListener("visibilitychange", sync);
   frame();
   sync();
-  const nav = document.querySelector("#top");
+  const nav = document.querySelector("#masthead");
   function shade() {
     nav.classList.toggle("raised", scrollY > 45);
   }
