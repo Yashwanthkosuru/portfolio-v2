@@ -31,7 +31,7 @@ const pages = [
   "404",
 ];
 const files =
-  "mark.svg mini.js world.css morning-1.webp morning-2.webp morning-0.webp share.jpg Yashwanth_AK_Resume.pdf Learning.webp Rising.webp Tower.webp glory.webp insta.webp trophy.webp guide.svg room-0.webp room-1.webp room-2.webp room-3.webp site.css night.css polish.css refine.css theme.js studio.js manrope-LICENSE mono-LICENSE space-LICENSE manrope.woff2 mono.woff2 space.woff2".split(
+  "mark.svg topics.js mini.js world.css morning-1.webp morning-2.webp morning-0.webp share.jpg Yashwanth_AK_Resume.pdf Learning.webp Rising.webp Tower.webp glory.webp insta.webp trophy.webp guide.svg room-0.webp room-1.webp room-2.webp room-3.webp site.css night.css polish.css refine.css theme.js studio.js manrope-LICENSE mono-LICENSE space-LICENSE manrope.woff2 mono.woff2 space.woff2".split(
     " ",
   );
 const expected =
@@ -77,6 +77,9 @@ const urls = [];
 for (const page of pages) {
   const file = `${page}.html`;
   let html = readFileSync(`dist/${file}`, "utf8");
+  if(page==="index"&&process.env.MINI_ENABLED==="true"&&process.env.MINI_ORIGIN&&process.env.MINI_PROVIDER_KEY&&process.env.VERCEL_ENV==="production"){
+    html=html.replace("</head>",'<meta name="mini-enabled" content="yes"></head>')
+  }
   if (active)
     html = html.replace(
       "</head>",

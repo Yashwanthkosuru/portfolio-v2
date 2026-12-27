@@ -14,13 +14,25 @@ function option(label,query){
 option('GraphQL','How has he used GraphQL?')
 option('YBuy','How does YBuy work?')
 option('Relocation','Is he open to relocation?')
-function answer(q){
- const items=[['graphql','Yashwanth designed and implemented an authorisation co-processor in Apollo Federation.','federation.html'],['ybuy','YBuy ranks products using application-controlled scoring.','ybuy.html'],['relocat','Yashwanth is based in Manama and open to relocation in Europe.','#contact']]
- const item=items.find(a=>q.toLowerCase().includes(a[0]))
- return item?{text:item[1],source:{url:item[2],label:'Read more'}}:{text:'I don’t have a verified answer. Try a topic below.'}
+const online=location.protocol==='https:'&&document.querySelector('meta[name="mini-enabled"]')
+if(online)modal.querySelector('.privacy').textContent='Only matching portfolio topics go to the AI service. Your wording stays here. Close to clear.'
+async function answer(q,signal){
+ const matches=findTopics(q,publicTopics)
+ if(!matches.length)return {text:'I don’t have a verified answer for that. Try a project or ask Yashwanth directly.',source:{label:'Contact',url:'#contact'}}
+ const first=matches[0]
+ const local={text:first.text,source:first}
+ if(!online||first.id==='contact')return local
+ try{
+ const response=await fetch('/api/mini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:matches.map(t=>t.id)}),signal:AbortSignal.any([signal,AbortSignal.timeout(8500)])})
+ if(!response.ok)return {...local,retry:response.status>=500}
+ const result=await response.json()
+ if(result.mode==='generated'&&typeof result.text==='string'&&result.text)return {text:result.text,ai:true,source:first}
+ return local
+ }catch{return {...local,retry:true}}
 }
 async function ask(question){
  if(!question||pending)return
+ while(log.children.length>17){intro.nextElementSibling.remove();intro.nextElementSibling.remove()}
  input.value='';say(question,'ask');const reply=say('Looking through the portfolio…')
  const request=pending=new AbortController()
  form.querySelector('button').disabled=true;modal.dataset.pose='think'
