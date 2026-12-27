@@ -217,7 +217,20 @@ if (caption && picture && postcard) {
   const play = (mode: string, text: string | null, active = -1) => {
     if (mode !== "anime" && mode !== "film") channel = 0;
     den.dataset.mode = mode;
+    const interests=(window as Window & {portfolioInterests?:{watching:string,playing:string,playlist:string}}).portfolioInterests
     caption.textContent = text;
+    if(interests){
+      if(mode==="vinyl"&&interests.playlist){
+        const link=document.createElement('a')
+        link.href=interests.playlist
+        link.textContent="Open my playlist ↗"
+        link.rel="noopener noreferrer"
+        link.target="_blank"
+        caption.replaceChildren(link)
+      }
+      if(mode==="game"&&interests.playing)caption.textContent="Currently playing · "+interests.playing
+      if((mode==="film"||mode==="anime")&&interests.watching)caption.textContent="Currently watching · "+interests.watching
+    }
     toys.forEach((b, i) => {
       b.setAttribute("aria-pressed", String(i === active));
     });
