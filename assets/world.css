@@ -72,3 +72,48 @@ html body .hero .scene:after{display:none}
 .downtime .nook{margin-right:calc(50% - 27vw)}
 .nook .den{mask-image:linear-gradient(90deg,transparent,#000 6%),linear-gradient(transparent,#000 7% 93%,transparent);mask-composite:intersect}
 }
+.hero .friend{pointer-events:auto;display:grid;grid-template-columns:auto auto;gap:2px 13px;align-items:center;padding:0;background:transparent;border:0;text-align:left;color:inherit;cursor:pointer}
+.hero .friend .guide{grid-row:1/3;width:62px;align-self:center}
+.hero .friend span{align-self:end}
+.hero .friend strong{font:600 14px Manrope;padding-left:4px;align-self:start;color:#ffd492}
+.day .hero .friend strong{color:#462037}
+.hero .friend:hover strong{text-decoration:underline}
+@media(min-width:1260px){
+.hero .friend .guide{position:absolute;left:-5.5vw;top:24%;width:5.65vw;max-width:110px}
+.hero .intro.wrap{margin-left:6.3%;width:min(29%,530px)}
+.hero .friend{display:flex;align-items:center;gap:9px}
+.hero .friend strong{align-self:center}
+}
+#mini{background:#171731;color:#fff1df;border:1px solid #705c82;padding:0;width:min(455px,93vw);border-radius:18px;box-shadow:0 15px 90px #09061ba8;max-height:91dvh;overscroll-behavior:contain}
+#mini[open]{display:flex;flex-direction:column}
+#mini .head,#mini form div{display:flex;align-items:center;gap:12px}
+#mini .head{padding:14px 19px;background:#30274c;border-bottom:3px solid #ffbf83}
+#mini h2{font-size:23px;letter-spacing:-.03em;margin:0}
+#mini .guide{position:relative;width:46px;flex:none}
+#mini small,#mini label{font:13px/1.5 Manrope;color:inherit}
+#mini button,#mini input{font:600 15px Manrope;padding:10px 12px;border:1px solid #94779e;border-radius:10px;background:none;color:inherit;cursor:pointer;min-height:44px}
+#mini .head button{margin-left:auto;font-size:22px;padding:3px 12px}
+#mini .conversation{padding:18px;overflow:auto;min-height:130px;overflow-wrap:anywhere}
+#mini p{color:inherit;line-height:1.55;margin:0 0 12px;font-size:16px}
+#mini .ask{background:#43345e;margin-left:12%;padding:10px 14px;border-radius:13px 13px 0 13px}
+#mini a{color:#ffcf8e;display:block;text-decoration:underline;font-weight:600}
+#mini .ideas{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px}
+#mini .ideas button{font-size:14px}
+#mini form{padding:12px 16px}
+#mini input{width:100%;min-width:0;cursor:text;background:#fff9eb;color:#1c1831}
+#mini form button,#mini button:hover{background:#ffcb85;color:#20172d;white-space:nowrap}
+#mini .privacy{padding:0 16px 15px}
+.day #mini{background:#fff5df;color:#212042}
+.day #mini .head,.day #mini .ask{background:#ffe0bc}
+.day #mini a{color:#753410}
+body:has(#mini[open]){overflow:hidden}
+@media(max-height:560px){#mini[open]{display:block}#mini .conversation{max-height:40vh}}
+@media(prefers-reduced-motion:no-preference){
+.ready:not(.paused) body .hello.wave .guide{animation:wave 1.5s steps(4) 2,idle 6s steps(1) 3s infinite}
+.ready:not(.paused) #mini[data-pose=think] .guide{animation:ponder 1s steps(2) infinite}
+.ready:not(.paused) #mini[data-pose=talk] .guide{animation:chatter .45s steps(2) 3}
+.ready:not(.paused) #mini[data-pose=nod] .guide{animation:nod .5s steps(3) 2}
+@keyframes ponder{50%{transform:rotate(-8deg);background-position:66.666% 0}}
+@keyframes chatter{50%{background-position:100% 0;transform:translateY(-2px)}}
+@keyframes nod{50%{transform:translateY(4px) rotate(5deg);background-position:33.333% 0}}
+}

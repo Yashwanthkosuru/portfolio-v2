@@ -31,7 +31,7 @@ const pages = [
   "404",
 ];
 const files =
-  "mark.svg world.css morning-1.webp morning-2.webp morning-0.webp share.jpg Yashwanth_AK_Resume.pdf Learning.webp Rising.webp Tower.webp glory.webp insta.webp trophy.webp guide.svg room-0.webp room-1.webp room-2.webp room-3.webp site.css night.css polish.css refine.css theme.js studio.js manrope-LICENSE mono-LICENSE space-LICENSE manrope.woff2 mono.woff2 space.woff2".split(
+  "mark.svg mini.js world.css morning-1.webp morning-2.webp morning-0.webp share.jpg Yashwanth_AK_Resume.pdf Learning.webp Rising.webp Tower.webp glory.webp insta.webp trophy.webp guide.svg room-0.webp room-1.webp room-2.webp room-3.webp site.css night.css polish.css refine.css theme.js studio.js manrope-LICENSE mono-LICENSE space-LICENSE manrope.woff2 mono.woff2 space.woff2".split(
     " ",
   );
 const expected =
