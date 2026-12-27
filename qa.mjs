@@ -92,7 +92,9 @@ for (const engine of [chromium, firefox, webkit]) {
     }
   }
   await page.goto(base);
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(
+    engine === webkit && process.platform === "darwin" ? "Alt+Tab" : "Tab",
+  );
   assert.equal(
     await page.evaluate(() => document.activeElement?.textContent),
     "Skip to content",
