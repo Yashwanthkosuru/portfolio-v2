@@ -52,7 +52,10 @@ async function inspect(engine, width) {
         return {
           overflow: document.documentElement.scrollWidth - innerWidth,
           clip: intro.top < h.top - 1 || intro.bottom > h.bottom + 1,
-          collision: g.bottom > head.top && g.right > head.left + 4,
+          collision:
+            g.bottom > head.top &&
+            g.top < head.bottom &&
+            g.right > head.left + 4,
           visible: g.left >= 0,
           animations: document
             .querySelector(".scene")
@@ -104,7 +107,7 @@ async function inspect(engine, width) {
       assert(await q(".friend").evaluate((e) => document.activeElement === e));
       await q(".friend").click();
       assert.equal(await q(".conversation p").count(), 1);
-      await q(".head button").click();
+      await q(".head .dismiss").click();
       report.push({ engine: engine.name(), width, theme, ...stats });
     }
     await p.reload();

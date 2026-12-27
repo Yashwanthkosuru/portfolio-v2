@@ -23,23 +23,41 @@
   function halt() {
     clearTimeout(clock);
     journey?.cancel();
-    guide.classList.remove("walking");
   }
-  function travel(el, a, b, walk) {
-    const route = [a];
-    if (a !== "api" && b !== "api") route.push("api");
-    route.push(b);
-    const frames = route.map((id) => point(id, walk));
-    Object.assign(el.style, frames.at(-1));
-    if (!animate() || a === b) return;
-    if (walk) guide.classList.add("walking");
-    journey = el.animate(frames, {
-      duration: walk ? 600 : 820,
-      easing: walk ? "steps(14)" : "ease-in-out",
+  function glide(from, id) {
+    const target = point(id, true);
+    Object.assign(guide.style, target);
+    if (!animate() || !from) return;
+    const x = (parseFloat(target.left) * map.clientWidth) / 100;
+    const y = (parseFloat(target.top) * map.clientHeight) / 100;
+    const distance = Math.hypot(
+      x - parseFloat(from.left),
+      y - parseFloat(from.top),
+    );
+    if (distance < 1) return;
+    journey = guide.animate([from, { left: x + "px", top: y + "px" }], {
+      duration: Math.min(
+        940,
+        (1000 * distance) / Math.max(410, map.clientWidth * 0.84),
+      ),
+      easing: "cubic-bezier(.22,.08,.26,1)",
     });
-    journey.onfinish = () => guide.classList.remove("walking");
+  }
+  function travel(el, a, b) {
+    const target = point(b);
+    Object.assign(el.style, target);
+    if (animate() && a !== b)
+      journey = el.animate([point(a), target], {
+        duration: 820,
+        easing: "ease-in-out",
+      });
   }
   function visit(n) {
+    const current = getComputedStyle(guide);
+    const from =
+      guide.hidden || !guide.style.left
+        ? null
+        : { left: current.left, top: current.top };
     halt();
     state.trace = -1;
     list.hidden = packet.hidden = true;
@@ -51,7 +69,7 @@
       layers.children[i].hidden = i !== n;
     });
     const to = nodes[n].dataset.node;
-    travel(guide, state.location, to, true);
+    glide(from, to);
     state.location = to;
   }
   function play() {
@@ -63,7 +81,7 @@
     const from = steps[Math.max(0, state.step - 1)][0];
     packet.hidden = instant || !!independent;
     if (!packet.hidden && edges.some((e) => e.includes(from) && e.includes(to)))
-      travel(packet, from, to, false);
+      travel(packet, from, to);
     else Object.assign(packet.style, point(to));
     nodes.forEach((b) =>
       b.classList.toggle(

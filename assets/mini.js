@@ -21,26 +21,59 @@
     log.scrollTop = log.scrollHeight;
     return p;
   }
-  document.querySelector(".friend").onclick = () => {
-    if (modal.open) {
-      modal.close();
-      return;
-    }
-    if (matchMedia("(min-width:900px)").matches) modal.show();
-    else modal.showModal();
-    modal.dataset.pose = "nod";
-    input.focus();
-  };
-  modal.querySelector(".head button").onclick = () => modal.close();
-  modal.onclose = () => {
+  let minimized = false;
+  const clearChat = () => {
     pending?.abort();
     pending = null;
     previous = "";
-    friend.focus({ preventScroll: true });
     log.replaceChildren(intro);
     form.reset();
     form.querySelector("button").disabled = false;
+    modal.dataset.pose = "nod";
   };
+  function minimize() {
+    minimized = true;
+    modal.close();
+  }
+  friend.onclick = () => {
+    if (modal.open) {
+      minimize();
+      return;
+    }
+    minimized = false;
+    friend.setAttribute("aria-expanded", "true");
+    if (matchMedia("(min-width:900px)").matches) modal.show();
+    else modal.showModal();
+    modal.dataset.pose = "nod";
+    input.focus({ preventScroll: true });
+  };
+  modal.querySelector(".minus").onclick = minimize;
+  modal.querySelector(".dismiss").onclick = () => modal.close();
+  modal.querySelector(".reset-chat").onclick = () => {
+    clearChat();
+    input.focus();
+  };
+  modal.onclose = () => {
+    if (modal.open) return;
+    if (!minimized) clearChat();
+    friend.setAttribute("aria-expanded", "false");
+    friend.classList.toggle("resume", minimized);
+    friend.focus({ preventScroll: true });
+  };
+  const bubble = friend.querySelector("span");
+  function compact() {
+    bubble.hidden = true;
+  }
+  try {
+    if (sessionStorage.getItem("mini-waved")) compact();
+    else {
+      sessionStorage.setItem("mini-waved", "1");
+      setTimeout(compact, 3600);
+    }
+  } catch {
+    setTimeout(compact, 3600);
+  }
+  friend.addEventListener("click", compact);
   form.onsubmit = (e) => {
     e.preventDefault();
     ask(input.value.trim());
@@ -57,6 +90,9 @@
   const online =
     location.protocol === "https:" &&
     document.querySelector('meta[name="mini-enabled"]');
+  if (online)
+    modal.querySelector(".head small").textContent =
+      "Portfolio guide · AI mode";
   if (online)
     modal.querySelector(".privacy").textContent =
       "AI mode sends your question and up to one prior question to this site and OpenAI. Avoid sensitive details. Closing clears local chat.";
@@ -119,7 +155,11 @@
       reply.textContent = result.text;
       if (result.source) {
         const a = document.createElement("a");
-        a.href = result.source.url;
+        a.href =
+          result.source.url.startsWith("#") &&
+          !document.querySelector(result.source.url)
+            ? "index.html" + result.source.url
+            : result.source.url;
         a.textContent = result.source.label + " ↗";
         a.onclick = () => modal.close();
         reply.append(a);
@@ -141,7 +181,7 @@
       if (pending === request) {
         pending = null;
         form.querySelector("button").disabled = false;
-        input.focus();
+        if (modal.open) input.focus();
       }
     }
   }

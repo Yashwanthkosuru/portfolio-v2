@@ -140,20 +140,18 @@ copy.onclick = async () => {
 choose(".waypoints button", (index) => {
   const canal = required(document.querySelector<HTMLElement>(".canal"));
   canal.dataset.stop = String(index);
-  required(canal.querySelector(".milestone b")).textContent = [
-    "01 / Electronics lab",
-    "02 / Team studio",
-    "03 / Cloud workshop",
-  ][index];
-  required(canal.querySelector(".milestone span")).textContent = [
-    "⌁",
-    "{}",
-    "☁",
-  ][index];
-  required(document.querySelector(".pass")).textContent = [
-    "01   ·   B.Tech   /   Electronics and communication",
-    "02   ·   Led a team of three   /   Infosys",
-    "03   ·   Owned two of eight services   /   iGA",
+  required(canal.querySelector(".career-art")).setAttribute(
+    "aria-label",
+    [
+      "An electronics student testing a circuit",
+      "A developer reviewing architecture with two colleagues",
+      "An engineer monitoring interconnected cloud services",
+    ][index],
+  );
+  required(canal.querySelector(".pass")).textContent = [
+    "2021 · Engineering graduation",
+    "2021–2025 · Infosys",
+    "2025–Present · iGA Bahrain",
   ][index];
   document.querySelectorAll(".stops>div").forEach((entry, i) => {
     entry.classList.toggle("chosen", index === i);
