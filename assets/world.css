@@ -60,3 +60,15 @@ html body .hero .scene:after{display:none}
 .hero .intro .actions .button{padding:13px}
 .winter i:nth-child(even){display:none}
 }
+.day .water img{content:url(morning-1.webp)}
+.day .den img:not(.shore){content:url(morning-2.webp)}
+.day .canal .water img,.day .nook .den img:not(.shore){filter:none}
+.day .water:before,.day .den:not(.outside):before{display:none}
+.day .den .tv{left:6.45%;top:18.1%;width:24.6%;height:40.6%;clip-path:polygon(0 0,100% 16%,100% 91%,0 100%)}
+.passage,#late{overflow:clip}
+@media(min-width:1000px){
+.crossing .canal{margin-left:calc(50% - 27vw)}
+.crossing .water{mask-image:linear-gradient(90deg,#000 82%,transparent),linear-gradient(transparent,#000 10% 88%,transparent);mask-composite:intersect}
+.downtime .nook{margin-right:calc(50% - 27vw)}
+.nook .den{mask-image:linear-gradient(90deg,transparent,#000 6%),linear-gradient(transparent,#000 7% 93%,transparent);mask-composite:intersect}
+}
