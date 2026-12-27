@@ -1,3 +1,5 @@
+[V2.1 review, import and optional AI configuration](V21.md)
+
 # Yashwanth A Kosuru • portfolio
 
 The Git checkout is the source of truth. No ZIP staging, pre-existing dist, PDF generator or browser installation is needed to build.

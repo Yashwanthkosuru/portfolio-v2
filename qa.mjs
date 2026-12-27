@@ -217,7 +217,7 @@ for (const engine of [chromium, firefox, webkit]) {
     );
     assert.equal(
       await page
-        .locator(".air i")
+        .locator(".winter i")
         .first()
         .evaluate((e) => getComputedStyle(e).animationPlayState),
       "paused",
@@ -225,7 +225,7 @@ for (const engine of [chromium, firefox, webkit]) {
     await use(".weather");
     assert.equal(
       await page
-        .locator(".air i")
+        .locator(".winter i")
         .first()
         .evaluate((e) => getComputedStyle(e).animationPlayState),
       "running",
@@ -233,7 +233,7 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(
       await page
-        .locator(".air i")
+        .locator(".winter i")
         .first()
         .evaluate((e) => getComputedStyle(e).animationName),
       "none",
@@ -352,7 +352,7 @@ for (const engine of [chromium, firefox, webkit]) {
   await plain.goto(base);
   assert.equal(
     await plain
-      .locator(".air i")
+      .locator(".winter i")
       .first()
       .evaluate((e) => getComputedStyle(e).animationName),
     "none",

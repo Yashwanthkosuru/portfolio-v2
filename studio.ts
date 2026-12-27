@@ -217,19 +217,29 @@ if (caption && picture && postcard) {
   const play = (mode: string, text: string | null, active = -1) => {
     if (mode !== "anime" && mode !== "film") channel = 0;
     den.dataset.mode = mode;
-    const interests=(window as Window & {portfolioInterests?:{watching:string,playing:string,playlist:string}}).portfolioInterests
-    caption.textContent = text;
-    if(interests){
-      if(mode==="vinyl"&&interests.playlist){
-        const link=document.createElement('a')
-        link.href=interests.playlist
-        link.textContent="Open my playlist ↗"
-        link.rel="noopener noreferrer"
-        link.target="_blank"
-        caption.replaceChildren(link)
+    const interests = (
+      window as Window & {
+        portfolioInterests?: {
+          watching: string;
+          playing: string;
+          playlist: string;
+        };
       }
-      if(mode==="game"&&interests.playing)caption.textContent="Currently playing · "+interests.playing
-      if((mode==="film"||mode==="anime")&&interests.watching)caption.textContent="Currently watching · "+interests.watching
+    ).portfolioInterests;
+    caption.textContent = text;
+    if (interests) {
+      if (mode === "vinyl" && interests.playlist) {
+        const link = document.createElement("a");
+        link.href = interests.playlist;
+        link.textContent = "Open my playlist ↗";
+        link.rel = "noopener noreferrer";
+        link.target = "_blank";
+        caption.replaceChildren(link);
+      }
+      if (mode === "game" && interests.playing)
+        caption.textContent = "Currently playing · " + interests.playing;
+      if ((mode === "film" || mode === "anime") && interests.watching)
+        caption.textContent = "Currently watching · " + interests.watching;
     }
     toys.forEach((b, i) => {
       b.setAttribute("aria-pressed", String(i === active));
@@ -285,10 +295,15 @@ const changeLight = () => {
   } catch {}
   labelTheme();
 };
-theme.onclick=()=>{
- if(document.startViewTransition&&!root.classList.contains('paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(changeLight)
- else changeLight()
-}
+theme.onclick = () => {
+  if (
+    document.startViewTransition &&
+    !root.classList.contains("paused") &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    document.startViewTransition(changeLight);
+  else changeLight();
+};
 const messages = [
   "Thanks for stopping by. See you around!",
   "Hope you enjoyed exploring my work!",
@@ -422,14 +437,17 @@ note.onsubmit = async (event) => {
 };
 
 // Reheating only affects the mug. Snow and steam share the existing pause state.
-const coffee=document.querySelector<HTMLButtonElement>(".mug")
-if(coffee){
-  let cool=0
-  coffee.onclick=()=>{
-    coffee.classList.add("hot")
-    clearTimeout(cool)
-    cool=window.setTimeout(()=>coffee.classList.remove("hot"),3200)
-  }
-  const scene=coffee.closest(".scene")
-  if(scene)new IntersectionObserver(([entry])=>scene.classList.toggle("away",!entry.isIntersecting)).observe(scene)
+const coffee = document.querySelector<HTMLButtonElement>(".mug");
+if (coffee) {
+  let cool = 0;
+  coffee.onclick = () => {
+    coffee.classList.add("hot");
+    clearTimeout(cool);
+    cool = window.setTimeout(() => coffee.classList.remove("hot"), 3200);
+  };
+  const scene = coffee.closest(".scene");
+  if (scene)
+    new IntersectionObserver(([entry]) =>
+      scene.classList.toggle("away", !entry.isIntersecting),
+    ).observe(scene);
 }

@@ -77,8 +77,17 @@ const urls = [];
 for (const page of pages) {
   const file = `${page}.html`;
   let html = readFileSync(`dist/${file}`, "utf8");
-  if(page==="index"&&process.env.MINI_ENABLED==="true"&&process.env.MINI_ORIGIN&&process.env.MINI_PROVIDER_KEY&&process.env.VERCEL_ENV==="production"){
-    html=html.replace("</head>",'<meta name="mini-enabled" content="yes"></head>')
+  if (
+    page === "index" &&
+    process.env.MINI_ENABLED === "true" &&
+    process.env.MINI_ORIGIN &&
+    process.env.MINI_PROVIDER_KEY &&
+    process.env.VERCEL_ENV === "production"
+  ) {
+    html = html.replace(
+      "</head>",
+      '<meta name="mini-enabled" content="yes"></head>',
+    );
   }
   if (active)
     html = html.replace(
