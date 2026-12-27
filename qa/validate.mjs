@@ -99,7 +99,7 @@ for (const page of pages) {
     2,
   );
   if (page === "index.html" || page === "ybuy.html")
-    assert.ok(html.includes('href="https://ybuy.yashwanth-a-kosuru.com/"'));
+    assert.ok(!html.includes('href="https://ybuy.yashwanth-a-kosuru.com/"'));
 }
 assert.ok(doc("404.html").includes("noindex"));
 console.log(

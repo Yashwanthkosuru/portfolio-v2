@@ -134,108 +134,9 @@ html body .hero .scene .monitor {
 }
 .mug:is(:hover, :focus-visible, .hot) {
   box-shadow: 0 0 28px #ffc574ab;
-  outline: 2px dashed #ffd796;
-}
-.winter {
-  position: absolute;
-  inset: 0 9% 62% 48%;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 69%,
-    84% 74%,
-    78% 98%,
-    26% 94%,
-    14% 58%,
-    0 56%
-  );
-  overflow: hidden;
-}
-.winter i,
-.drift i {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #fff8e5;
-  opacity: 0.88;
-  top: -5%;
-}
-.drift {
-  position: absolute;
-  top: 35.6%;
-  left: 59%;
-  width: 19%;
-  height: 1%;
-  transform: rotate(2deg);
-  border-bottom: 2px solid #c8ddff;
-}
-.drift:before,
-.drift:after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  background: #ecf7ff;
-  width: 67%;
-  height: 100%;
-  transform-origin: bottom;
-  clip-path: polygon(
-    0 80%,
-    9% 28%,
-    31% 28%,
-    31% 0,
-    76% 0,
-    76% 19%,
-    100% 45%,
-    100% 100%,
-    0 100%
-  );
-}
-.drift:after {
-  right: 0;
-  width: 35%;
-}
-.drift i {
-  left: 80%;
-  opacity: 0;
-}
-.drift i:nth-child(2) {
-  left: 71%;
-  --fall: -10px;
-}
-.drift i:nth-child(3) {
-  left: 91%;
-  --fall: 13px;
+  background: radial-gradient(#ffb34942, transparent 70%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ready .winter i {
-    animation: snowfall 8s linear infinite;
-  }
-  .ready .drift:before {
-    animation: pack 41s linear infinite;
-  }
-  .ready .drift:after {
-    animation: release 36s linear infinite;
-  }
-  .ready .drift i {
-    animation: crumb 36s linear infinite;
-  }
-  .ready .mug i {
-    position: absolute;
-    bottom: 94%;
-    left: 32%;
-    width: 20%;
-    height: 45%;
-    border-left: 3px solid #ffe4c9;
-    animation: vapour 3.3s steps(18) infinite;
-  }
-  .ready .mug i + i {
-    left: 42%;
-    animation-delay: -1.7s;
-  }
-  .ready .hot i {
-    animation-duration: 1.2s;
-    border-width: 5px;
-  }
   .ready .scene.away *,
   .ready .scene.away *:before,
   .ready .scene.away *:after,
@@ -244,66 +145,9 @@ html body .hero .scene .monitor {
   .paused.ready .scene *:after {
     animation-play-state: paused !important;
   }
-  @keyframes snowfall {
-    to {
-      top: 106%;
-      transform: translateX(13px);
-    }
-  }
-  @keyframes vapour {
-    0% {
-      opacity: 0;
-    }
-    30% {
-      opacity: 0.58;
-      transform: translate(-20%, -40%);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(64%, -180%);
-    }
-  }
-  @keyframes pack {
-    0%,
-    100% {
-      transform: scaleY(0.28);
-    }
-    94% {
-      transform: scaleY(1.3);
-    }
-  }
-  @keyframes release {
-    0%,
-    100% {
-      transform: scaleY(0.2);
-    }
-    95% {
-      transform: scaleY(1.35);
-    }
-    98% {
-      transform: translate(5px, 15px);
-      opacity: 0;
-    }
-    99% {
-      opacity: 0;
-    }
-  }
-  @keyframes crumb {
-    0%,
-    96%,
-    100% {
-      opacity: 0;
-    }
-    97% {
-      opacity: 1;
-    }
-    100% {
-      transform: translate(var(--fall, 3px), 42px);
-    }
-  }
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 0.35s;
+    animation-duration: 1.25s;
   }
 }
 @media (max-width: 1169px) {
@@ -693,5 +537,178 @@ html:not(.ready) .friend {
   .hero .intro .place b {
     display: block;
     font-size: 0;
+  }
+}
+.hero canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.hero .snow {
+  z-index: 1;
+}
+.hero .mug:focus-visible,
+.hero .monitor:focus-visible {
+  outline: 3px solid #ffcf74;
+  outline-offset: 4px;
+}
+html body .hero .scene .monitor {
+  border: none;
+  animation: none;
+  box-shadow: none;
+  opacity: 0.69;
+  width: 44px;
+  height: 44px;
+}
+.hero .monitor:after,
+.hero .monitor:before {
+  display: none;
+}
+html body .hero .scene .monitor:is(:hover, :focus-visible) {
+  opacity: 1;
+  background: #171731;
+}
+body:has(.hero) #top {
+  position: absolute;
+  z-index: 9;
+  inset: 0 0 auto;
+  max-width: none;
+  width: 100%;
+  padding-inline: 5%;
+  background: linear-gradient(#100e29d9, #100e2982);
+  backdrop-filter: blur(5px);
+  border: none;
+  box-shadow: none;
+  transition: background-color 0.3s;
+}
+.day body:has(.hero) #top {
+  background: linear-gradient(#fff0ddec, #fff0ddae);
+}
+body:has(.hero) #top.raised {
+  background-color: #10112e;
+}
+.day body:has(.hero) #top.raised {
+  background-color: #ffefd4;
+}
+body:has(.hero) #top {
+  height: 64px;
+}
+body .hero .intro {
+  margin-top: 64px;
+}
+.hero .friend .guide {
+  width: 68px;
+}
+.hero .friend span {
+  position: relative;
+}
+.hero .friend span:before {
+  content: "";
+  position: absolute;
+  right: 99%;
+  top: 44%;
+  border: 6px solid transparent;
+  border-right-color: #ffecd2;
+}
+.engineering {
+  margin: 68px 0 24px;
+  font-size: clamp(24px, 3vw, 40px);
+}
+@media (min-width: 1000px) {
+  html body .hero .scene:after {
+    z-index: 2;
+    background: linear-gradient(
+      90deg,
+      #100f2db0,
+      #11102ee0 18%,
+      #15122faf 35%,
+      transparent 48%
+    );
+  }
+  html.day body .hero .scene:after {
+    background: linear-gradient(
+      90deg,
+      #ffe4c3ac,
+      #ffeed2eb 19%,
+      #ffe5c4ba 35%,
+      transparent 48%
+    );
+  }
+  body .hero {
+    height: clamp(664px, 50vw, 1080px);
+  }
+  html body .hero .scene {
+    width: max(100%, 1328px);
+  }
+}
+@media (min-width: 1260px) {
+  .hero .friend .guide {
+    width: 6.3vw;
+    left: -6.5vw;
+    top: -0.6vw;
+    max-width: 123px;
+  }
+  .hero .intro.wrap {
+    margin-left: 7.4%;
+  }
+}
+@media (max-width: 999px) {
+  body .hero .intro {
+    margin-top: 112px;
+  }
+  body:has(.hero) #top {
+    height: auto;
+    min-height: 68px;
+  }
+  .hero .mug {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (min-width: 900px) {
+  #mini[open]:not(:modal) {
+    position: fixed;
+    inset: auto 24px 24px auto;
+    margin: 0;
+    z-index: 90;
+    width: 394px;
+    max-height: 82dvh;
+  }
+}
+.hero .mobile-view {
+  display: none;
+}
+@media (max-width: 999px) {
+  body .hero:before {
+    display: none;
+  }
+  .hero .mobile-view {
+    display: block;
+    height: 630px;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0.26;
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+  .day .hero .mobile-view {
+    opacity: 0.2;
+  }
+  body .hero .intro {
+    margin-top: 134px;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1169px) {
+  html body .hero .scene {
+    left: 47%;
+    width: 1260px;
+    height: 630px;
+    top: calc(50% + 17px);
+  }
+  body .hero .intro {
+    margin-left: 3%;
+    width: 30%;
   }
 }
