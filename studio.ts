@@ -265,13 +265,17 @@ function labelTheme() {
   );
 }
 labelTheme();
-theme.onclick = () => {
+const changeLight = () => {
   const day = root.classList.toggle("day");
   try {
     localStorage.setItem("portfolio-theme", day ? "day" : "night");
   } catch {}
   labelTheme();
 };
+theme.onclick=()=>{
+ if(document.startViewTransition&&!root.classList.contains('paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(changeLight)
+ else changeLight()
+}
 const messages = [
   "Thanks for stopping by. See you around!",
   "Hope you enjoyed exploring my work!",
@@ -403,3 +407,16 @@ note.onsubmit = async (event) => {
     sendButton.disabled = false;
   }
 };
+
+// Reheating only affects the mug. Snow and steam share the existing pause state.
+const coffee=document.querySelector<HTMLButtonElement>(".mug")
+if(coffee){
+  let cool=0
+  coffee.onclick=()=>{
+    coffee.classList.add("hot")
+    clearTimeout(cool)
+    cool=window.setTimeout(()=>coffee.classList.remove("hot"),3200)
+  }
+  const scene=coffee.closest(".scene")
+  if(scene)new IntersectionObserver(([entry])=>scene.classList.toggle("away",!entry.isIntersecting)).observe(scene)
+}
