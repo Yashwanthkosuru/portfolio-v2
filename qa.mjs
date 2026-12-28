@@ -302,9 +302,12 @@ for (const engine of [chromium, firefox, webkit]) {
     "none",
   );
   await page.screenshot({ path: `qa/hover-${engine.name()}.png` });
-  await page.locator(".hold24").click();
-  assert.equal(await page.locator(".hold24").textContent(), "Resume");
-  await page.locator(".replay24").click();
+  await page.locator(".discovery .hold24").click();
+  assert.equal(
+    await page.locator(".discovery .hold24").textContent(),
+    "Resume",
+  );
+  await page.locator(".discovery .replay24").click();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(new URL("./dist/index.html", import.meta.url).href);
   assert.ok(await page.locator(".static24").isVisible());

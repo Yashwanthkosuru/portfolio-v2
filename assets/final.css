@@ -886,3 +886,8 @@ html:not(.ready) .playkeys {
     margin-bottom: 24px;
   }
 }
+@media (min-width: 921px) {
+  html:not(.far) .feature .bar24 {
+    padding-left: clamp(105px, 10vw, 150px);
+  }
+}
