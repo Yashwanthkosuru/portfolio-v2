@@ -52,7 +52,7 @@ const route = `<section class="passage" id="about"><div class="wrap"><small clas
 <div><small>Sep 2021 – Apr 2025 · Infosys</small><h3>Digital Specialist Engineer</h3><p>I led a three-person development team, worked with the architect on design reviews and presented our work to clients each sprint. I independently designed and implemented a federated GraphQL authorisation co-processor and investigated production failures.</p></div>
 <div><small>May 2025 – Present · iGA Bahrain</small><h3>Full Stack Developer (Consultant)</h3><p>On this client engagement I own two services end to end, from database migration and API design to web interfaces and production troubleshooting. I contribute to six more services and mentor one junior developer.</p></div><a href="#shelf">View awards and certifications ↓</a></div></div></div></section>`;
 const hobbies = `<section id="late"><div class="wrap downtime"><div><small class="eyebrow">After Hours</small><h2>When the laptop closes<span>.</span></h2><p>Some evenings I’m up for another round of a game. On others, it’s headphones on, a movie or a few episodes of anime.</p><p>My favourite way to slow down? A beach just as the sun dips below the horizon.</p>
-<p class="languages"><strong>You can talk to me in...</strong><br>Telugu · Native<br>English · Professional proficiency<br>Hindi · Proficient</p></div>
+<p class="languages"><strong>You can talk to me in...</strong><span>Telugu</span><span>Native</span><span>English</span><span>Professional proficiency</span><span>Hindi</span><span>Proficient</span></p></div>
 <div class="nook"><div class="den"><img width="764" height="508" loading="lazy" src="room-2.webp" alt="Cosy room with a record player, game controller and Justin Bieber fan poster">
 <div class="toys js">${["See what I’m watching", "Spin the record", "Pick up the controller"].map((name, i) => `<button aria-label="${name}" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${["M2 5H22V18H2Z M8 21H16 M12 18V21", "M9 17V6L20 3V15 M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M20 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0", "M5 6H19L22 18H18L15 15H9L6 18H2Z M6 11H11 M8.5 8.5V13.5 M15 12H17 M17 9H19"][i]}"/></svg></button>`).join("")}<i class="tv"></i><i class="record"></i></div></div>
 <dialog class="taste" aria-labelledby="current"><button aria-label="Dismiss">×</button><small id="current"></small><strong></strong><div></div></dialog></div></div></section>`;
@@ -64,13 +64,39 @@ const hero = `<section class="hero"><div class="wrap intro"><small><i></i> Backe
 <a class="spot monitor" href="#compare" aria-label="Try YBuy · product discovery">${icon("plus")}</a>
 </div></section>`;
 const lab = `<section class="discovery" id="compare" aria-label="Illustrative YBuy journey" tabindex="-1">
-<div class="address24"><b>•••　YBuy</b> Illustrated walkthrough</div>
 <div class="play24">
-<div class="screen24"><div class="laptop24" aria-hidden="true"></div><strong></strong><small></small></div>
-<div class="flow24"><div class="stage24"></div><div class="route24"></div><p class="why24"></p><div class="buttons24"><button class="hold24">Pause</button><button class="replay24">↺ Replay</button></div></div>
+<div class="browser24">
+<div class="chrome24"><i></i><span>YBuy　/　<span class="crumb">Home</span></span><b>⋯</b></div>
+<div class="viewport24" aria-hidden="true">
+<div class="store24"><img src="ybuy-landing.jpg" alt="" width="1280" height="720"><i></i></div>
+<div class="app24"><div class="appbar"><b>YBuy</b> <em>Beta</em><span>Laptops　 /　 India</span></div>
+<div class="collect"><div class="progress24"><i></i></div><div class="tokens24"></div>
+<div class="question24"><div class="qindex"></div><div class="ask24"></div><div class="choices24"></div></div>
+<div class="actions24">← Back <b>Continue →</b></div></div>
+<div class="wait24"><i></i><b>Finding your matches</b><span></span><div></div><div></div></div>
+<div class="matches"><div class="resulttitle">Your recommendations</div><div class="chips24">Travel　 ·　 16 GB or more　 ·　 Lightweight</div>
+<div class="row24"><i></i><div><b>Finch Air</b><br>16 GB　·　1.2 kg</div><em>Top match</em></div>
+<div class="row24"><i></i><div><b>Arbor Pro</b><br>16 GB　·　1.9 kg</div><em>Details</em></div>
+<div class="compare24">Compare selected (2) →</div>
+<div class="detail24"><b>Compare laptops</b><div class="spec24"><span>Model</span><b>Finch Air</b><b>Arbor Pro</b><span>Memory</span><span>16 GB</span><span>16 GB</span><span>Weight</span><b>1.2 kg</b><span>1.9 kg</span></div>
+<div class="reason24"><b>Why Finch Air?</b><br>Both meet your memory requirement. Finch is 700 g lighter, a better fit for travel.</div></div>
+</div></div></div></div>
+<div class="buttons24"><span>Local replica · Fictional laptop data</span><button class="hold24">Pause</button><button class="replay24">↺ Replay</button></div>
 </div>
-<div class="static24"><b>Finding a laptop for travel</b><p>Choose laptops → answer questions about memory and portability → request a match.</p><p>YBuy checks stored data, enriching and saving missing or stale details only when needed. It validates and filters products, scores specifications and adds preference bonuses before returning ranked explanations.</p><p>Finch Air and Arbor Pro both meet the 16 GB minimum. At 1.2 kg instead of 1.9 kg, Finch wins for travel.</p></div>
-<small>Local simulation · Fictional laptops and specifications</small></section>`;
+<div class="static24"><b>Finding a laptop for travel</b><p>Choose laptops → answer travel, memory and weight questions → compare results.</p><p>Finch Air and Arbor Pro both meet the 16 GB minimum. At 1.2 kg instead of 1.9 kg, Finch wins for travel.</p></div>
+</section>`;
+const pipeline = `<section class="pipeline" aria-label="YBuy request flow">
+<div class="flowhead">Inside the request <span>Illustrative flow</span></div>
+<svg viewBox="0 0 404 190" role="img" aria-label="Answers travel to the API and database. Only incomplete or stale data takes the enrichment branch. Valid records are scored, ranked and returned to the interface.">
+<defs><marker id="arrow24" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#baa3da"/></marker></defs>
+${["M49 39H150", "M150 39H252", "M252 39H354", "M354 39V74H252V39", "M252 39V122", "M252 122H150", "M150 122H49", "M49 122V39"].map((d, i) => `<path class="wire w${i}" d="${d}"/>`).join("")}
+<path d="M103 34l6 5-6 5M205 34l6 5-6 5M247 88l5 6 5-6M208 117l-6 5 6 5M105 117l-6 5 6 5M44 86l5-6 5 6" fill="none" stroke="#c7bbf3" stroke-width="2"/>
+${["Answers", "API", "Database", "AI assist", "Validate", "Score", "Rank"].map((name, i) => `<g class="station" transform="translate(${[49, 150, 252, 354, 252, 150, 49][i]} ${i < 4 ? 39 : 122})"><rect x="-40" y="-17" width="80" height="34" rx="6"/><text y="5">${name}</text></g>`).join("")}
+<text x="353" y="15" class="hint24">Optional</text><text x="350" y="95" class="hint24">Save &amp; reuse</text><text x="151" y="86" class="hint24">Return to UI</text>
+<path class="wire" d="M49 140V166H252V140" opacity=".25"/><text x="151" y="184" class="hint24">Deterministic matching</text>
+<circle class="packet24" r="5" fill="#ffbf70" cx="49" cy="39"/>
+</svg><div class="log24">Read stored data first. Enrich missing or stale records only as needed. Validate, score and rank before returning reasons.</div>
+</section>`;
 const chart = `<div class="chart" id="timing" tabindex="-1"><small>Listing API · Response time</small><strong>~75% <span>less time</span></strong><div class="bars"><div>Before <b>40+ s</b></div><div>After <b>~10 s</b></div></div><small>Seconds / 40 s baseline</small><details><summary>What changed in SQL? ${icon("plus")}</summary><p>Switching to an inner join can drop a row with no match. I only changed joins when a match was required, then reduced the columns fetched and indexed the lookups.</p></details></div>`;
 const flows = [
   [
@@ -114,7 +140,7 @@ function flow(i) {
     .join("")}</div><p>${flows[i][4]}</p></div>`;
 }
 const work = `<section class="work light" id="work"><div class="wrap"><small class="eyebrow">Projects</small><h2>What I’ve Built<span>.</span></h2>
-<div class="feature">${lab}<div class="copyblock"><small>Featured project · YBuy</small><h3>YBuy · From preferences to a shortlist</h3><p>I built YBuy end to end for any product category. It asks different questions for each one, checks PostgreSQL first and uses AI to fill gaps. My code scores the fit and explains the ranking.</p><p>Follow a laptop search from the first question to the reason one model ranks higher.</p><a href="ybuy.html">Explore YBuy ${icon("arrow")}</a></div></div>
+<div class="feature">${lab}<div class="copyblock"><small>Featured project · YBuy</small><h3>YBuy · From preferences to a shortlist</h3><p>I built YBuy end to end for any product category. It asks different questions for each one, checks PostgreSQL first and uses AI to fill gaps. My code scores the fit and explains the ranking.</p><a href="ybuy.html">Explore YBuy ${icon("arrow")}</a></div>${pipeline}</div>
 <h3 class="engineering">Engineering case studies</h3><div class="feature reverse">${chart}<div class="copyblock"><small>GraphQL · Listing API</small><h3>Finding 30 seconds in a slow query.</h3><p>In test, the listing worked. At production scale it timed out. I narrowed the data returned, changed joins where safe and added indexes without breaking reporting.</p><a href="listing.html">Follow the optimisation ${icon("arrow")}</a></div></div>
 <div class="eng"><div><small>Production systems</small><h3>Behind the screens.</h3><p>Three problems I’ve worked on, from migrating government workflows to recovering failed orders.</p><div class="shortcuts"><a href="migration.html">Migration ↗</a><a href="federation.html">GraphQL ↗</a><a href="orders.html">Orders ↗</a></div></div><div class="projects">${flows.map(([id], i) => `<details ${i === 0 ? "open" : ""}><summary>${["Serverless migration", "Federated GraphQL", "Event-driven orders"][i]}${icon("plus")}</summary>${flow(i)}<a href="${id}.html">Explore the case ${icon("arrow")}</a></details>`).join("")}</div></div></div></section>`;
 import { district, layout, edges, scenarios } from "./district.mjs";
@@ -144,7 +170,7 @@ stories.forEach(([id, tag, name, tools, intro, ...parts], i) => {
     id,
     name,
     intro,
-    `<article><div class="wrap case"><div><a href="index.html#work">← All work</a><div class="filemark">${house([2, 3, 1, 3, 0][i])} <b>Field notes / 0${i + 1}</b></div><small>${tag}</small><h1>${name}</h1><p>${intro}</p><small>${tools}</small></div><div>${i === 4 ? lab : i === 0 ? chart : flow(i - 1)}${i === 3 ? '<div class="lanes"><p>Request → Circuit breaker → Response or fallback</p><p>Failed order → Kafka → Retry</p></div>' : ""}</div></div>
+    `<article><div class="wrap case"><div><a href="index.html#work">← All work</a><div class="filemark">${house([2, 3, 1, 3, 0][i])} <b>Field notes / 0${i + 1}</b></div><small>${tag}</small><h1>${name}</h1><p>${intro}</p><small>${tools}</small></div><div>${i === 4 ? lab + pipeline : i === 0 ? chart : flow(i - 1)}${i === 3 ? '<div class="lanes"><p>Request → Circuit breaker → Response or fallback</p><p>Failed order → Kafka → Retry</p></div>' : ""}</div></div>
 <div class="light"><div class="reading"><div class="ownership"><small>My contribution</small><p>${ownership}</p></div>${parts
       .map((part, n) => {
         const [title, p] = part.split("|");
