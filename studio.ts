@@ -81,38 +81,37 @@ if (popup) {
   const prefs = (
     window as unknown as Window & { portfolioInterests: Record<string, string> }
   ).portfolioInterests;
-  toys.forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        const action = ["watching", "listening", "playing"][i];
-        required(popup.querySelector("small")).textContent =
-          "Currently " + action + (i === 1 ? " to" : "");
-        required(popup.querySelector("strong")).textContent = prefs[action];
-        const links = required(popup.querySelector("div"));
-        links.replaceChildren();
-        if (i === 1)
-          for (const [label, url] of [
-            ["Spotify", prefs.playlist],
-            ["Apple Music", prefs.apple],
-          ]) {
-            if (!url?.startsWith("https://")) continue;
-            const a = document.createElement("a");
-            a.href = url;
-            a.textContent = label;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            links.append(a);
-          }
-        den.dataset.mode = ["film", "vinyl", "game"][i];
-        button.setAttribute("aria-pressed", "true");
-        popup.showModal();
-        popup.onclose = () => {
-          den.dataset.mode = "";
-          button.setAttribute("aria-pressed", "false");
-          button.focus({ preventScroll: true });
-        };
-      }),
-  );
+  toys.forEach((button, i) => {
+    button.onclick = () => {
+      const action = ["watching", "listening", "playing"][i];
+      required(popup.querySelector("small")).textContent =
+        "Currently " + action + (i === 1 ? " to" : "");
+      required(popup.querySelector("strong")).textContent = prefs[action];
+      const links = required(popup.querySelector("div"));
+      links.replaceChildren();
+      if (i === 1)
+        for (const [label, url] of [
+          ["Spotify", prefs.playlist],
+          ["Apple Music", prefs.apple],
+        ]) {
+          if (!url?.startsWith("https://")) continue;
+          const a = document.createElement("a");
+          a.href = url;
+          a.textContent = label;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          links.append(a);
+        }
+      den.dataset.mode = ["film", "vinyl", "game"][i];
+      button.setAttribute("aria-pressed", "true");
+      popup.showModal();
+      popup.onclose = () => {
+        den.dataset.mode = "";
+        button.setAttribute("aria-pressed", "false");
+        button.focus({ preventScroll: true });
+      };
+    };
+  });
   required(popup.querySelector("button")).onclick = () => popup.close();
   popup.onclick = (e) => {
     if (e.target === popup) popup.close();

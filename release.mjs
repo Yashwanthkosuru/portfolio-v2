@@ -63,6 +63,15 @@ if (
 )
   throw Error("EmailJS requires an approved origin and public settings");
 mkdirSync("public", { recursive: true });
+// Retire only the unmodified V2.3 generated sunset. Preserve unknown user files.
+const prior = "public/room-3.webp";
+if (
+  existsSync(prior) &&
+  lstatSync(prior).isFile() &&
+  createHash("sha256").update(readFileSync(prior)).digest("hex") ===
+    "b8068bd665d80e6a2a1ecee5a92d7d5da5f725ec524d2a038cf0d3afa1f2f47d"
+)
+  unlinkSync(prior);
 const permitted = new Set([
   ...files,
   ...pages.map((p) => `${p}.html`),

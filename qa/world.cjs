@@ -14,6 +14,7 @@ async function inspect(engine, width) {
   );
   try {
     const ctx = await browser.newContext({
+      colorScheme: "dark",
       viewport: { width, height: 900 },
       reducedMotion: "reduce",
     });
@@ -103,7 +104,7 @@ async function inspect(engine, width) {
         (await q(".conversation").textContent()).includes("verified answer"),
       );
       await p.keyboard.press("Escape");
-      await q("dialog").waitFor({ state: "hidden" });
+      await q("#mini").waitFor({ state: "hidden" });
       assert(await q(".friend").evaluate((e) => document.activeElement === e));
       await q(".friend").click();
       assert.equal(await q(".conversation p").count(), 1);

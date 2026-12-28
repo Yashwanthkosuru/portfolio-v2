@@ -11,7 +11,10 @@ for (const engine of [chromium, firefox, webkit]) {
   const browser = await engine.launch(
     engine === chromium ? { executablePath: process.env.CHROME } : {},
   );
-  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const ctx = await browser.newContext({
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+  });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
@@ -145,10 +148,7 @@ for (const engine of [chromium, firefox, webkit]) {
     }
     await use(".spot");
     await page.waitForURL("**#compare");
-    await page.locator(".category select").selectOption("Cameras");
-    await use(".lab button", 1);
-    assert.equal(await page.locator("[data-model]").textContent(), "Vista");
-    await page.locator(".category select").selectOption("Headphones");
+    assert.ok(await page.locator(".static24").isVisible());
     for (const n of [1, 2, 0]) {
       await use(".waypoints button", n);
       assert.ok(
@@ -167,24 +167,12 @@ for (const engine of [chromium, firefox, webkit]) {
     }
     await use(".stops a");
     await page.waitForURL("**#shelf");
-    await use(".postcard");
-    assert.equal(
-      await page.locator(".shore").getAttribute("aria-hidden"),
-      "false",
-    );
-    await capture("sunset", "#late");
-    await use(".painting");
-    assert.equal(
-      await page.locator(".shore").getAttribute("aria-hidden"),
-      "true",
-    );
+    assert.equal(await page.locator(".painting,.shore,.postcard").count(), 0);
     await capture("room", "#late");
     for (const [i, mode] of /** @type {[number,string][]} */ ([
-      [0, "anime"],
       [0, "film"],
       [1, "vinyl"],
       [2, "game"],
-      [0, "anime"],
     ])) {
       await use(".toys button", i);
       assert.equal(await page.locator(".den").getAttribute("data-mode"), mode);
@@ -193,6 +181,7 @@ for (const engine of [chromium, firefox, webkit]) {
         "true",
       );
       await capture(mode, "#late");
+      await page.keyboard.press("Escape");
     }
     assert.equal(
       await page
@@ -200,8 +189,7 @@ for (const engine of [chromium, firefox, webkit]) {
         .evaluate((e) => getComputedStyle(e).animationName),
       "none",
     );
-    await use(".painting");
-    await use(".postcard");
+
     assert.ok(await page.locator(".weather").isHidden());
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await use(".weather");
@@ -218,6 +206,7 @@ for (const engine of [chromium, firefox, webkit]) {
         .evaluate((e) => getComputedStyle(e).animationPlayState),
       "paused",
     );
+    await page.keyboard.press("Escape");
     const snow = page.locator("canvas.snow");
     await snow.scrollIntoViewIfNeeded();
     const snapshot = () =>
@@ -233,7 +222,7 @@ for (const engine of [chromium, firefox, webkit]) {
     const quiet = await snapshot();
     await page.waitForTimeout(200);
     assert.ok(quiet === (await snapshot()), "reduced motion");
-    for (const s of [".lab", ".gallery", ".track"]) {
+    for (const s of [".gallery", ".track"]) {
       const count = s === ".track" ? 5 : 3;
       for (let i = 1; i <= count; i++) {
         const n = i % count;
@@ -242,18 +231,13 @@ for (const engine of [chromium, firefox, webkit]) {
           await page.locator(`${s} button`).nth(n).getAttribute("aria-pressed"),
           "true",
         );
-        if (s === ".lab")
-          assert.equal(
-            await page.locator("[data-model]").textContent(),
-            ["Range", "Air", "Core"][n],
-          );
-        else
-          assert.ok(
-            await page
-              .locator(s === ".gallery" ? "figure" : ".layer")
-              .nth(n)
-              .isVisible(),
-          );
+
+        assert.ok(
+          await page
+            .locator(s === ".gallery" ? "figure" : ".layer")
+            .nth(n)
+            .isVisible(),
+        );
         if (n === 1 || (s === ".gallery" && n === 2))
           await capture(`${s.slice(1)}${n}`, s === ".track" ? "#systems" : s);
       }
@@ -292,7 +276,7 @@ for (const engine of [chromium, firefox, webkit]) {
       await use(link);
       await page.waitForURL(`**/${id}.html`);
       if (id === "listing") await use(".chart summary");
-      if (id === "ybuy") await use(".lab button", 2);
+      if (id === "ybuy") assert.ok(await page.locator(".static24").isVisible());
       await use(".next");
       await use("article a");
       await page.waitForURL("**/index.html#work");
@@ -318,29 +302,18 @@ for (const engine of [chromium, firefox, webkit]) {
     "none",
   );
   await page.screenshot({ path: `qa/hover-${engine.name()}.png` });
-  await page.locator(".lab button").nth(1).click();
-  await page.waitForTimeout(540);
-  assert.notEqual(
-    await page
-      .locator(".phones")
-      .evaluate((e) => getComputedStyle(e).transform),
-    "none",
-  );
+  await page.locator(".hold24").click();
+  assert.equal(await page.locator(".hold24").textContent(), "Resume");
+  await page.locator(".replay24").click();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  assert.equal(
-    await page
-      .locator(".phones")
-      .evaluate((e) => getComputedStyle(e).transitionDuration),
-    "0s",
-  );
   await page.goto(new URL("./dist/index.html", import.meta.url).href);
-  await page.locator(".lab button").nth(2).click();
-  assert.equal(await page.locator("[data-model]").textContent(), "Core");
+  assert.ok(await page.locator(".static24").isVisible());
   await page.locator('.copyblock a[href="ybuy.html"]').click();
   await page.waitForURL("**/ybuy.html");
   await page.locator("article a").first().click();
   await page.waitForURL("**/index.html#work");
   const plain = await browser.newPage({
+    colorScheme: "dark",
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
   });
@@ -353,6 +326,7 @@ for (const engine of [chromium, firefox, webkit]) {
     "none",
   );
   const missing = await browser.newPage({
+    colorScheme: "dark",
     viewport: { width: 390, height: 844 },
   });
   await missing.route("**/room-0.webp", (r) => r.abort());

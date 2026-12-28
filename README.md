@@ -1,3 +1,5 @@
+[V2.4 review, local build, configuration and tests](V24.md)
+
 [V2.2 setup, safety, district architecture and tests](V22.md)
 
 [V2.1 review, import and optional AI configuration](V21.md)

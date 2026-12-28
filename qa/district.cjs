@@ -13,6 +13,7 @@ const fs = require("node:fs");
   try {
     for (const width of [320, 390, 800, 1024, 1440, 1920]) {
       const p = await browser.newPage({
+        colorScheme: "dark",
         viewport: { width, height: 890 },
         reducedMotion: "reduce",
         hasTouch: width < 900,
@@ -65,11 +66,9 @@ const fs = require("node:fs");
             0,
           );
           if (i === 2 && [390, 1440].includes(width))
-            await p
-              .locator(".borough")
-              .screenshot({
-                path: path.join(out, theme + width + "-request.jpg"),
-              });
+            await p.locator(".borough").screenshot({
+              path: path.join(out, theme + width + "-request.jpg"),
+            });
         }
         await select(p.locator("[data-node=api]"));
         assert.equal(await p.locator(".traces ol").isVisible(), false);

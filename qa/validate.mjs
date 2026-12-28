@@ -168,8 +168,7 @@ try {
       }
       await p.locator("main a").click();
       await p.waitForURL("**/index.html");
-      await p.locator(".lab button").nth(1).click();
-      assert.equal(await p.locator("[data-model]").textContent(), "Air");
+      assert.ok(await p.locator(".discovery").isVisible());
       for (const [name, w, h] of [
         ["mark.svg", 32, 32],
         ["share.jpg", 1200, 630],

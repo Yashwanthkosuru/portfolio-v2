@@ -10,6 +10,7 @@ const fs = require("node:fs");
   try {
     const viewport = { width: 1360, height: 800 };
     const context = await b.newContext({
+      colorScheme: "dark",
       viewport,
       recordVideo: { dir: output, size: viewport },
     });

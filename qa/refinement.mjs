@@ -19,9 +19,12 @@ for (const engine of [chromium, firefox, webkit]) {
     engine === chromium ? { executablePath: process.env.CHROME } : {},
   );
   try {
-    const c = await b.newContext({ reducedMotion: "reduce" });
+    const c = await b.newContext({
+      colorScheme: "dark",
+      reducedMotion: "reduce",
+    });
     const p = await c.newPage();
-    p.setDefaultTimeout(6500);
+    p.setDefaultTimeout(20000);
     p.on("pageerror", (e) => issues.push(e.message));
     const q = (s) => p.locator(s).first();
     const say = async (s) => {
@@ -33,14 +36,7 @@ for (const engine of [chromium, firefox, webkit]) {
     await p.goto(base);
     await say("stopping");
     assert.ok(await q(".note input").isDisabled());
-    await q(".category select").selectOption("Cameras");
-    await q(".bonus input").check();
-    assert.equal(await q("[data-model]").textContent(), "Snap");
-    await q(".category select").selectOption("Headphones");
-    await p.locator(".lab button").nth(1).click();
-    await q(".bonus input").check();
-    assert.equal(await q("[data-model]").textContent(), "Core");
-    await q(".category select").selectOption("Cameras");
+    assert.ok(await q(".static24").isVisible());
     if (engine === chromium) {
       await q(".hello").screenshot({ path: "qa/welcome.png" });
       await q(".bye").screenshot({ path: "qa/farewell.png" });
@@ -74,9 +70,12 @@ for (const engine of [chromium, firefox, webkit]) {
       "theme, back, return greeting, default, exploration, CV, form, copied",
     );
     await c.close();
-    const ctx = await b.newContext({ reducedMotion: "reduce" });
+    const ctx = await b.newContext({
+      colorScheme: "dark",
+      reducedMotion: "reduce",
+    });
     const t = await ctx.newPage();
-    t.setDefaultTimeout(7500);
+    t.setDefaultTimeout(20000);
     await t.route("**/*", (route) => {
       if (!route.request().url().startsWith(base)) return route.abort();
       if (route.request().url() === base)
@@ -99,11 +98,11 @@ for (const engine of [chromium, firefox, webkit]) {
           throw Error("unexpected call");
         const values = JSON.parse(init.body).template_params;
         if (
-          values.from_name !== "Preview visitor" ||
+          values.from_name !== "Portfolio visitor" ||
           values.email !== values.from_email ||
           values.to_name !== "Yashwanth" ||
           values.from_email !== "demo@example.invalid" ||
-          !values.message.includes("Demo only") ||
+          !values.message.includes("Portfolio enquiry") ||
           !values.message.includes("local mock submission")
         )
           throw Error("incorrect template mapping");
@@ -120,9 +119,8 @@ for (const engine of [chromium, firefox, webkit]) {
     await submit.click();
     assert.equal(await t.evaluate(() => window.calls), 0);
     for (const [name, text] of Object.entries({
-      from_name: "Preview visitor",
       from_email: "demo@example.invalid",
-      subject: "Demo only",
+
       message: "This is a local mock submission.",
     }))
       await t.locator('[name="' + name + '"]').fill(text);
@@ -143,7 +141,10 @@ for (const engine of [chromium, firefox, webkit]) {
       "mock only, invalid form, busy lock, failure, retry, success priority passed",
     );
     await ctx.close();
-    const context = await b.newContext({ reducedMotion: "reduce" });
+    const context = await b.newContext({
+      colorScheme: "dark",
+      reducedMotion: "reduce",
+    });
     const page = await context.newPage();
     page.on("pageerror", (e) => issues.push(e.message));
     for (const width of [1440, 800, 390, 320]) {
@@ -201,12 +202,9 @@ for (const engine of [chromium, firefox, webkit]) {
             await page
               .locator("#contact")
               .screenshot({ path: "qa/contact-" + width + ".png" });
-            await page.locator(".category select").selectOption("Cameras");
-            await page.locator(".lab button").nth(1).click();
-            await page.locator(".bonus input").check();
             await page
-              .locator(".lab")
-              .screenshot({ path: "qa/cameras-" + width + ".png" });
+              .locator(".discovery")
+              .screenshot({ path: "qa/discovery-" + width + ".png" });
           }
         }
       }

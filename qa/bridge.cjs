@@ -54,20 +54,18 @@ const fs = require("node:fs");
     });
     await p.keyboard.press("Escape");
     await p.evaluate(() => {
-      window.portfolioInterests = {
+      Object.assign(window.portfolioInterests, {
+        listening: "Test track",
         watching: "TEST TV",
         playing: "TEST GAME",
         playlist: "https://playlist.invalid/",
-      };
+      });
     });
     const toys = p.locator(".toys button");
-    for (const [i, v] of [
-      "TEST TV",
-      "Open my playlist",
-      "TEST GAME",
-    ].entries()) {
+    for (const [i, v] of ["TEST TV", "Test track", "TEST GAME"].entries()) {
       await toys.nth(i).click();
-      assert((await p.textContent(".tune")).includes(v));
+      assert((await p.textContent(".taste")).includes(v));
+      await p.keyboard.press("Escape");
     }
     console.log(
       "Mock HTTPS fallback, retry, generated reply, question and single follow-up context and three configured interest controls passed.",

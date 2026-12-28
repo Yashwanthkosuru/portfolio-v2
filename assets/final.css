@@ -392,10 +392,10 @@ body #late .nook .den {
     left: 65%;
   }
   .screen24 {
-    min-height: 228px;
+    min-height: 203px;
   }
   .why24 {
-    min-height: 6em;
+    min-height: 4.6em;
   }
   .address24 b {
     float: none;
@@ -482,5 +482,28 @@ html body #late .nook {
 @media (max-width: 950px) {
   body #late .nook .den {
     mask-image: none;
+  }
+}
+@media (max-width: 600px) {
+  .buttons24 {
+    justify-content: flex-start;
+  }
+  .discovery > small {
+    padding: 7px 0 12px 5%;
+    max-width: 54%;
+    text-align: left;
+    font-size: 12px;
+  }
+  .buttons24 button {
+    padding-inline: 8px;
+  }
+  .route24 span {
+    font-size: 12px;
+  }
+  .flow24 {
+    padding-top: 9px;
+  }
+  .discovery {
+    scroll-margin-top: 88px;
   }
 }
