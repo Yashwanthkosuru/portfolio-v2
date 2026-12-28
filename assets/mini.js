@@ -35,6 +35,20 @@
     minimized = true;
     modal.close();
   }
+  const hero = document.querySelector(".hero");
+  let right = !hero;
+  function follow() {
+    if (modal.open) return;
+    if (hero) {
+      const edge = hero.getBoundingClientRect().bottom;
+      if (edge < 0) right = true;
+      else if (edge > 80) right = false;
+    }
+    document.documentElement.classList.toggle("far", right);
+  }
+  follow();
+  addEventListener("scroll", follow, { passive: true });
+  addEventListener("resize", follow);
   friend.onclick = () => {
     if (modal.open) {
       minimize();
@@ -55,6 +69,7 @@
   };
   modal.onclose = () => {
     if (modal.open) return;
+    follow();
     if (!minimized) clearChat();
     friend.setAttribute("aria-expanded", "false");
     friend.classList.toggle("resume", minimized);

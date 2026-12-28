@@ -1,0 +1,486 @@
+html body .hello.companion {
+  width: max-content;
+  left: 12px;
+  transition:
+    left 0.74s cubic-bezier(0.3, 0, 0.2, 1),
+    transform 0.74s cubic-bezier(0.3, 0, 0.2, 1);
+  transform: translateX(0);
+}
+html.far body .hello.companion {
+  left: calc(100% - 12px);
+  transform: translateX(-100%);
+}
+html body .hello.companion .friend {
+  display: flex;
+  gap: 4px;
+}
+html:not(.ready) body .hello.companion {
+  display: none;
+}
+.companion .friend b,
+.companion > span {
+  border: 1px solid #ac8e89;
+  background: #211f40;
+  color: #ffe3bd;
+  border-radius: 9px;
+  font:
+    700 13px Manrope,
+    sans-serif;
+  padding: 6px 9px;
+  box-shadow: 0 4px 12px #160b2729;
+}
+html body .companion > span {
+  max-width: min(235px, 80vw);
+  white-space: normal;
+}
+.far .companion > span {
+  right: 0;
+  left: auto;
+}
+html.far body #mini[open],
+html.far body #mini[open]:not(:modal) {
+  left: auto;
+  right: 1.8vw;
+}
+html.day body .hero .scene:after {
+  background: linear-gradient(
+    90deg,
+    #f9d5a6da,
+    #ffe7c6f5 17%,
+    #ffe7c6ee 32%,
+    #ffdfa562 40%,
+    transparent 48%
+  );
+}
+.discovery {
+  min-width: 0;
+  width: 100%;
+  background: #191830;
+  color: #fff2e4;
+  border: 1px solid #857491;
+  border-radius: 16px;
+  overflow: hidden;
+  scroll-margin-top: 100px;
+}
+.day .discovery {
+  background: #453353;
+}
+.address24,
+.buttons24 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.address24,
+.discovery > small,
+.stage24 {
+  font:
+    600 13px/1.5 Manrope,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: #ffdbab;
+  text-transform: none;
+}
+.address24,
+.discovery > small {
+  display: block;
+  text-align: center;
+  padding: 12px;
+}
+.address24 b {
+  float: left;
+}
+.play24,
+.running .static24 {
+  display: none;
+}
+.running .play24 {
+  display: block;
+}
+.screen24 {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  background: linear-gradient(132deg, #f8d2ab, #fff2dc);
+  color: #362045;
+  padding: 12px;
+  min-height: 205px;
+}
+.screen24 strong {
+  font:
+    800 clamp(19px, 1.7vw, 28px)/1.1 Manrope,
+    sans-serif;
+}
+.discovery .screen24 small {
+  font:
+    700 15px/1.4 Manrope,
+    sans-serif;
+  letter-spacing: 0;
+  color: #4c335f;
+  text-transform: none;
+  white-space: pre-wrap;
+}
+.laptop24 {
+  width: 100px;
+  height: 65px;
+  border: 6px solid #342347;
+  background: linear-gradient(
+    145deg,
+    #413770 45%,
+    #7654aa 45% 55%,
+    #ae6380 55% 65%,
+    #ef9954 65%
+  );
+  position: relative;
+  margin: 5px 0 12px;
+  box-shadow: inset 0 0 0 3px #201936;
+}
+.laptop24:after {
+  content: "";
+  position: absolute;
+  left: -15px;
+  bottom: -13px;
+  width: 118px;
+  height: 8px;
+  background: #46345d;
+  border-bottom: 4px solid #251b3a;
+}
+.discovery[data-step="11"] .laptop24 {
+  transform: translateX(-58%) scale(0.86);
+  box-shadow:
+    115px 0 #586294,
+    115px 0 0 5px #342347;
+}
+.discovery[data-step="11"] .laptop24:after {
+  box-shadow: 115px 0 #46345d;
+}
+.flow24,
+.static24 {
+  padding: 16px 5% 4px;
+}
+.route24 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  position: relative;
+  margin: 10px 0;
+}
+.route24 span {
+  font:
+    600 13px/1.5 Manrope,
+    sans-serif;
+  padding: 3px 8px 3px 17px;
+  background: #ffffff15;
+  border-radius: 3px;
+}
+.route24 .lit {
+  background: #77516b;
+  outline: 1px solid #ffcea0;
+}
+.route24 i {
+  width: 8px;
+  height: 8px;
+  background: #ffcd8e;
+  box-shadow: 0 0 9px #ffac67;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.68s ease;
+}
+body .discovery p {
+  font:
+    500 16px/1.46 Manrope,
+    sans-serif;
+  color: #fff3eb;
+  margin: 10px 0;
+}
+.why24 {
+  min-height: 4.5em;
+}
+.buttons24 button {
+  color: #ffdbab;
+  min-height: 44px;
+  padding: 5px 12px;
+  background: #100f24;
+  border-radius: 6px;
+}
+.buttons24 button:disabled {
+  opacity: 0.65;
+}
+.waypoints button i {
+  width: 68px;
+  height: 48px;
+  background: url(map.svg) 0 50%/300% auto no-repeat;
+  opacity: 0.76;
+}
+.waypoints button:nth-child(2) i {
+  background-position: 50% 50%;
+}
+.waypoints button:last-child i {
+  background-position: 100% 50%;
+}
+.waypoints button[aria-pressed="true"] i {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px #ffbb656e);
+}
+.waypoints:after {
+  position: absolute;
+  content: "✈";
+  left: 61%;
+  top: 21%;
+  color: var(--mint);
+  border-bottom: 1px dashed currentColor;
+  width: 22%;
+  animation: flight 6s ease-in-out infinite;
+}
+.waypoints button:first-child i:after {
+  content: "</>";
+  position: absolute;
+  left: 26%;
+  top: 36%;
+  font: 700 14px monospace;
+  color: var(--mint);
+}
+@keyframes flight {
+  0%,
+  20% {
+    text-indent: 0;
+  }
+  70%,
+  100% {
+    text-indent: 65%;
+  }
+}
+#late {
+  isolation: isolate;
+  position: relative;
+  background: #15142a;
+}
+#late:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #131127d9, #171329ee 35%, #20132d33 74%),
+    repeating-linear-gradient(90deg, #5d394736 0 3px, transparent 3px 87px),
+    linear-gradient(
+      0deg,
+      #533243 0 8%,
+      #70404f 8% 9%,
+      transparent 9% 92%,
+      #793d4445 92% 93%,
+      transparent 93%
+    ),
+    radial-gradient(ellipse at 44% 26%, #f8ac5c, transparent 55%);
+  opacity: 0.68;
+}
+.day #late {
+  background: #f9dbb8;
+}
+.day #late:before {
+  background:
+    linear-gradient(90deg, #ffe5c4eb, #ffe4c9f7 35%, #e6986d80),
+    repeating-linear-gradient(90deg, #5d394736 0 3px, transparent 3px 87px),
+    linear-gradient(
+      0deg,
+      #533243 0 8%,
+      #70404f 8% 9%,
+      transparent 9% 92%,
+      #793d4445 92% 93%,
+      transparent 93%
+    ),
+    radial-gradient(ellipse at 44% 26%, #f8ac5c, transparent 55%);
+}
+body #late .nook .den {
+  mask-image: linear-gradient(90deg, transparent, #000 6% 100%);
+  overflow: hidden;
+}
+#late .den:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(poster.svg) 81.7% 14%/29% 25% no-repeat;
+  clip-path: polygon(
+    58.45% 11.85%,
+    86.5% 11%,
+    86.3% 32.6%,
+    82.8% 33.6%,
+    81.5% 35.35%,
+    58.45% 35.35%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 1;
+  animation: none;
+}
+#late .den .tv {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(6.5% 17.5%, 31.3% 24.3%, 31.3% 55.4%, 6.5% 58.7%);
+  border: 0;
+}
+#late .den[data-mode="film"] .tv {
+  background:
+    radial-gradient(circle at 19% 34%, #ffe3a0 0 2%, transparent 2.2%),
+    radial-gradient(circle at 14% 36%, #ff8460 0 1.3%, transparent 1.5%),
+    radial-gradient(circle at 24% 39%, #f4ba61 0 1%, transparent 1.2%),
+    linear-gradient(7deg, #251934 47%, #704572 47%, #172047 70%);
+}
+#late .den[data-mode="game"] .tv {
+  background: linear-gradient(
+    147deg,
+    #282848 26%,
+    #e48851 26% 32%,
+    #405f62 32% 37%,
+    #143840 37%
+  );
+}
+#late .den .tv:before,
+#late .den .tv:after {
+  display: none;
+}
+.taste {
+  position: fixed;
+  inset: auto 0 12%;
+  margin: auto;
+  padding: 24px 44px 22px 22px;
+  width: min(380px, 90vw);
+  background: #201b3c;
+  color: #ffdfba;
+  border: 1px solid #ad8191;
+  border-radius: 14px;
+  box-shadow: 0 12px 60px #13092680;
+}
+.taste::backdrop {
+  background: #0d041e33;
+}
+.taste strong {
+  display: block;
+  font-size: 21px;
+  margin: 8px 0;
+}
+.taste button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: inherit;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+}
+.taste a {
+  display: inline-block;
+  text-decoration: underline;
+  padding: 12px 14px 12px 0;
+  color: #ffe4d2;
+}
+@media (max-width: 600px) {
+  html body .hello.companion .friend b {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .waypoints button i {
+    width: 50px;
+  }
+  .waypoints:after {
+    width: 15%;
+    left: 65%;
+  }
+  .screen24 {
+    min-height: 228px;
+  }
+  .why24 {
+    min-height: 6em;
+  }
+  .address24 b {
+    float: none;
+    margin-right: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .hello.companion {
+    transition: none;
+  }
+  .waypoints:after {
+    animation: none;
+  }
+}
+.paused .waypoints:after {
+  animation-play-state: paused;
+}
+.screen24 small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.screen24 small span {
+  display: block;
+  background: #fff7e9;
+  border: 1px solid #946884;
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+.discovery:is(
+    [data-step="1"],
+    [data-step="3"],
+    [data-step="10"],
+    [data-step="12"]
+  )
+  .screen24
+  small
+  span:first-child {
+  background: #483259;
+  color: #fff2df;
+}
+.discovery:not(.still) .screen24 small span {
+  animation: answer24 0.32s ease-out both;
+}
+@keyframes answer24 {
+  from {
+    opacity: 0.2;
+    transform: translateY(6px);
+  }
+}
+.discovery:is(
+    [data-step="4"],
+    [data-step="5"],
+    [data-step="6"],
+    [data-step="7"],
+    [data-step="8"],
+    [data-step="9"]
+  )
+  .laptop24:before {
+  content: "";
+  position: absolute;
+  top: 43%;
+  left: 20%;
+  height: 7px;
+  background: #ffe6b2;
+  width: 60%;
+  animation: lookup24 1.4s steps(6) infinite;
+}
+@keyframes lookup24 {
+  from {
+    width: 5%;
+  }
+}
+.discovery.still .laptop24:before {
+  animation-play-state: paused;
+}
+html body #late .den img:not(.shore) {
+  mask-image: none;
+}
+html body #late .nook {
+  mask-image: none;
+}
+@media (max-width: 950px) {
+  body #late .nook .den {
+    mask-image: none;
+  }
+}
