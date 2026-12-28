@@ -4,6 +4,11 @@ const handler = require("../api/mini.js");
 const cases = {
   "Does he have GraphQL experience?": "federation",
   "What did he do for GraphQL performance?": "listing",
+  "How does YBuy handle dynamic categories?": "category",
+  "How does YBuy reduce AI calls?": "research",
+  "How are products validated and ranked in YBuy?": "fit",
+  "Where does YBuy use AI?": "research",
+  "What makes YBuy different from shopping apps?": "product",
   "Is YBuy an AI product?": "product",
   "Is he open to relocation to Europe?": "location",
   "His languages?": "language",
@@ -113,6 +118,6 @@ const invoke = async (body, expected, opts = {}) => {
   await invoke(valid, 429);
   assert.equal(calls, 3);
   console.log(
-    "15 retrieval cases and 10 mocked endpoint requests passed. No external network.",
+    "20 retrieval cases and 10 mocked endpoint requests passed. No external network.",
   );
 })();

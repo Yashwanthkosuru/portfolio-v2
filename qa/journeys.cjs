@@ -29,7 +29,7 @@ const root = pathToFileURL(
             await q(s).evaluate((e) =>
               e.scrollIntoView({ block: "center", behavior: "instant" }),
             );
-            await p.waitForTimeout(300);
+            await p.waitForTimeout(850);
           };
         const stop = () => q(".canal").getAttribute("data-stop");
         const pose = () => q(".waypoints").getAttribute("style");
@@ -65,7 +65,7 @@ const root = pathToFileURL(
         await run(4600);
         assert.equal(step, await q(".discovery").getAttribute("data-step"));
         await q(".discovery .hold24").click();
-        await run(26000);
+        await run(33500);
         assert.equal(await q(".discovery").getAttribute("data-view"), "winner");
         assert.equal(
           await p.evaluate(
@@ -75,15 +75,23 @@ const root = pathToFileURL(
         );
         await q('.copyblock a[href="ybuy.html"]').click();
         await p.waitForURL("**/ybuy.html");
-        await focus(".station:nth-child(2)");
-        await run(4700);
-        assert(await q(".station:nth-child(2).live").count());
-        await q(".pipeline .hold24").click();
-        await run(6000);
-        assert(await q(".station:nth-child(2).live").count());
-        await q(".pipeline .replay24").click();
-        await run(26000);
-        assert(await q(".station:last-child.live").count());
+        assert.equal(await p.locator(".pipeline").count(), 2);
+        for (const id of ["Category intelligence", "Recommendation pipeline"]) {
+          const sel = '.pipeline[aria-label="' + id + '"]';
+          await focus(sel + " .station:first-child");
+          await run(3500);
+          await q(sel + " .hold24").click();
+          const active = await q(sel + " .live small").textContent();
+          await run(6000);
+          assert.equal(await q(sel + " .live small").textContent(), active);
+          await q(sel + " .replay24").click();
+          await p.waitForTimeout(600);
+          await run(350);
+          assert(await q(sel + " .station:first-child.live").count());
+          await focus(sel + " .station:last-child");
+          await run(15000);
+          assert(await q(sel + " .station:last-child.live").count());
+        }
         await p.emulateMedia({ reducedMotion: "reduce" });
         await p.reload();
         assert(await q(".static24").isVisible());

@@ -52,60 +52,116 @@ ${laptop(false)}${laptop(true)}
 <div class="pick24">✓</div>
 </div>
 <div class="console24"><div class="meter24"><i></i></div><div class="key24"></div><div class="ask24"></div><div class="choices24"></div>
-<div class="spec24"><div><b>Finch Air</b><span>16 GB · 1.2 kg</span></div><div><b>Arbor Pro</b><span>16 GB · 1.9 kg</span></div></div>
+<div class="spec24"><div><b>Finch Air</b><span>1.2 kg · 13″</span></div><div><b>Arbor Pro</b><span>1.9 kg · 16″</span></div></div>
 <div class="summary24"></div></div>
 </div>
-<div class="static24">For a travel laptop, choose at least 16 GB of memory and prioritise low weight. YBuy checks the specs and ranks the matches. Finch Air and Arbor Pro both meet the memory requirement. At 1.2 kg instead of 1.9 kg, Finch wins for travel.</div>
+<div class="static24">For a travel laptop under €1,200, choose at least 16 GB of memory and prioritise low weight. YBuy checks the specs and ranks the matches. Finch Air and Arbor Pro both meet the memory requirement. At 1.2 kg instead of 1.9 kg, Finch wins for travel. Switch priority to screen size and the 16″ Arbor Pro moves ahead without new research.</div>
 <div class="bar24"><span>Illustration · Fictional laptops</span>${controls("YBuy")}</div></section>`;
-const stages = [
-  [
-    "Preferences",
-    "Capture what matters",
-    "The laptop questionnaire records a minimum of 16 GB and a preference for low weight. A hard requirement and a preference play different roles.",
-    "M3 5h18v17H3ZM7 2h10v5H7ZM6 11h3v3H6ZM12 11h6v2h-6ZM6 16h3v3H6ZM12 16h6v2h-6Z",
-  ],
-  [
-    "Request",
-    "Build the discovery request",
-    "The Node.js backend receives the product category and answers. Those answers determine which specifications the search needs.",
-    "M1 4h8v4H1ZM1 16h8v4H1ZM10 6h3v5h3V7l7 5-7 5v-4h-3v5h-3Z",
-  ],
-  [
-    "Stored data",
-    "Check PostgreSQL first",
-    "Reuse questions and product records in Neon. If the information is sufficient and current, go straight to validation.",
-    "M3 3h18v5H3ZM3 10h18v5H3ZM3 17h18v5H3Z",
-  ],
-  [
-    "Conditional branch",
-    "Fill a gap only when needed",
-    "A missing weight is one example. AI can supply missing, insufficient or stale information. Check retrieved details before saving them for reuse.",
-    "M10 2h4v6h3v3h5v3h-5v3h-3v5h-4v-5H7v-3H2v-3h5V8h3ZM19 1h3v4h-3Z",
-  ],
-  [
-    "Validation",
-    "Filter on requirements",
-    "Check the specifications and remove candidates that fail hard constraints. An 8 GB laptop cannot qualify for a 16 GB minimum.",
-    "M1 3h22v3H1ZM4 7h16v3H4ZM7 11h10v3H7ZM10 15h4v7h-4Z",
-  ],
-  [
-    "Application logic",
-    "Score the remaining specs",
-    "The application compares product specifications against the answers using deterministic rules. The model does not choose the winner.",
-    "M2 4h16v4H2ZM2 10h10v4H2ZM2 16h20v4H2Z",
-  ],
-  [
-    "Ranking",
-    "Apply preference bonuses",
-    "Both illustrated laptops meet the memory requirement. The preference for portability gives the lighter model an advantage.",
-    "M1 11h6v11H1ZM9 4h6v18H9ZM17 15h6v7h-6Z",
-  ],
-  [
-    "Response",
-    "Return the reasons",
-    "Send the ranked matches and specifications back to the interface. The traveller can compare the 700 g difference or refine a preference and rerank.",
-    "M1 3h22v15H9l-5 5v-5H1ZM6 9v3h3v3h4v-3h3V9h3V6h-4v3h-3v3H9V9Z",
-  ],
+const symbols = [
+  "M3 5h18v17H3ZM7 2h10v5H7ZM6 11h3v3H6ZM12 11h6v2h-6ZM6 16h3v3H6ZM12 16h6v2h-6Z",
+  "M1 4h8v4H1ZM1 16h8v4H1ZM10 6h3v5h3V7l7 5-7 5v-4h-3v5h-3Z",
+  "M3 3h18v5H3ZM3 10h18v5H3ZM3 17h18v5H3Z",
+  "M10 2h4v6h3v3h5v3h-5v3h-3v5h-4v-5H7v-3H2v-3h5V8h3ZM19 1h3v4h-3Z",
+  "M1 3h22v3H1ZM4 7h16v3H4ZM7 11h10v3H7ZM10 15h4v7h-4Z",
+  "M2 4h16v4H2ZM2 10h10v4H2ZM2 16h20v4H2Z",
+  "M1 11h6v11H1ZM9 4h6v18H9ZM17 15h6v7h-6Z",
+  "M1 3h22v15H9l-5 5v-5H1ZM6 9v3h3v3h4v-3h3V9h3V6h-4v3h-3v3H9V9Z",
 ];
-export const pipeline = `<section class="pipeline wrap" aria-label="YBuy request flow"><div class="story24"><small>Inside YBuy</small><h2>One search, end to end<span>.</span></h2><p>Follow the travel laptop request. This example takes the dashed path because a weight is missing. Complete records follow the solid line straight to validation.</p><div class="state24" aria-hidden="true"></div>${controls("Request")}</div>
-<ol>${stages.map(([tag, title, copy, path], i) => `<li class="station"><div class="node24"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${path}"/></svg></div><div><small>0${i + 1} / ${tag}</small><h3>${title}</h3><p>${copy}</p></div></li>`).join("")}</ol></section>`;
+/** @param {string} name @param {string} title @param {string} note @param {[string,string,string,number][]} steps */
+function workflow(name, title, note, steps) {
+  return `<section class="pipeline wrap" aria-label="${name}"><div class="story24"><small>${name}</small><h2>${title}<span>.</span></h2><p>${note}</p><div class="state24" aria-hidden="true"></div>${controls(name)}</div>
+<ol>${steps.map(([tag, heading, copy, k], i) => `<li class="station"><div class="node24"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${symbols[k]}"/></svg></div><div><small>0${i + 1} / ${tag}</small><h3>${heading}</h3><p>${copy}</p></div></li>`).join("")}</ol></section>`;
+}
+export const pipeline =
+  workflow(
+    "Category intelligence",
+    "From words to questions",
+    "A familiar category takes the solid shortcut. Follow the dashed detour to see what changes for a new one.",
+    [
+      [
+        "Query",
+        "“A laptop for my commute”",
+        "A shopper describes a need in everyday language. YBuy looks for the product category behind those words.",
+        1,
+      ],
+      [
+        "Lookup",
+        "Find a category",
+        "A match can use a saved configuration. A genuinely new kind of product needs its own attributes.",
+        2,
+      ],
+      [
+        "Decision",
+        "Is a questionnaire ready?",
+        "For laptops, reuse the published questions and skip straight to the shopper. Only an uncovered category needs the detour.",
+        0,
+      ],
+      [
+        "New category only",
+        "Design and check questions",
+        "AI proposes useful attributes and questions. YBuy checks their structure and answer options before publishing a reusable configuration.",
+        3,
+      ],
+      [
+        "Shared result",
+        "Ask relevant questions",
+        "The same interface can now ask about laptop memory or camera lenses. A later shopper can use the same published configuration.",
+        4,
+      ],
+    ],
+  ) +
+  workflow(
+    "Recommendation pipeline",
+    "From answers to a shortlist",
+    "The solid route reuses verified records. The dashed route fills a specific evidence gap before both paths return to the same ranking code.",
+    [
+      [
+        "Intent",
+        "Separate needs from wants",
+        "Travel, a €1,200 ceiling and a 16 GB memory minimum narrow the search. Portability carries more weight than screen size.",
+        0,
+      ],
+      [
+        "Catalogue",
+        "Check coverage",
+        "Look for products that fit this request. A long list with missing weights still leaves the portability question unanswered.",
+        2,
+      ],
+      [
+        "Decision",
+        "Can we answer from evidence?",
+        "If verified specifications cover the request, go straight to eligibility. This route needs no model call.",
+        1,
+      ],
+      [
+        "Gaps only",
+        "Research the missing facts",
+        "Target AI-assisted research at gaps. Check the evidence, normalise units and save supported product data for reuse.",
+        3,
+      ],
+      [
+        "Eligibility",
+        "Apply the constraints",
+        "Check product eligibility and the shopper’s requirements before comparing fit. Both illustrated laptops meet the memory and budget limits.",
+        4,
+      ],
+      [
+        "TypeScript",
+        "Score consistently",
+        "Deterministic code compares specifications with weighted preferences. The research model does not choose the winner.",
+        5,
+      ],
+      [
+        "Explanation",
+        "Show the trade-off",
+        "Finch Air leads on portability. Arbor Pro offers more screen space but weighs 700 grams more.",
+        6,
+      ],
+      [
+        "Refinement",
+        "Change one priority",
+        "Give screen size more weight. Arbor Pro moves ahead using the same evidence and scoring code, without another model call.",
+        7,
+      ],
+    ],
+  );

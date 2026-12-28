@@ -1,7 +1,7 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   // One clock per illustration. Only visible, unpaused scenes advance.
-  function play(el, length, render) {
+  function play(el, length, render, pace = (_, next) => next) {
     const hold = el.querySelector(".hold24"),
       replay = el.querySelector(".replay24");
     let time = 0,
@@ -11,7 +11,7 @@
       paused = false,
       done = false;
     function tick(now) {
-      if (last !== null) time = Math.min(length, time + now - last);
+      if (last !== null) time = Math.min(length, pace(time, time + now - last));
       last = now;
       render(time);
       if (time === length) {
@@ -123,7 +123,7 @@
       [
         3900,
         "question",
-        "01 / 03",
+        "01 / 04",
         "Where will you use it?",
         ["Travel", "Home", "Office"],
         "Laptops",
@@ -131,7 +131,7 @@
       [
         5450,
         "answer",
-        "01 / 03",
+        "01 / 04",
         "Where will you use it?",
         ["Travel", "Home", "Office"],
         "Laptops · Travel",
@@ -140,39 +140,56 @@
       [
         7100,
         "question",
-        "02 / 03",
-        "How much memory?",
+        "02 / 04",
+        "Required laptop RAM?",
         ["8 GB", "16 GB or more", "No preference"],
         "Laptops · Travel",
       ],
       [
         8750,
         "answer",
-        "02 / 03",
-        "How much memory?",
+        "02 / 04",
+        "Required laptop RAM?",
         ["8 GB", "16 GB or more", "No preference"],
         "Travel · 16 GB minimum",
         1,
       ],
       [
-        10400,
+        10100,
         "question",
-        "03 / 03",
-        "What matters most?",
+        "03 / 04",
+        "Maximum budget?",
+        ["€800", "€1,200", "Flexible"],
+        "Travel · 16 GB minimum",
+      ],
+      [
+        11300,
+        "answer",
+        "03 / 04",
+        "Maximum budget?",
+        ["€800", "€1,200", "Flexible"],
+        "Travel · 16 GB · Up to €1,200",
+        1,
+      ],
+      [
+        12800,
+        "question",
+        "04 / 04",
+        "Top priority?",
         ["Power", "Display", "Low weight"],
         "Travel · 16 GB minimum",
       ],
       [
-        12000,
+        14100,
         "answer",
-        "03 / 03",
-        "What matters most?",
+        "04 / 04",
+        "Top priority?",
         ["Power", "Display", "Low weight"],
-        "Travel · 16 GB minimum · Low weight",
+        "16 GB required · Portability first",
         2,
       ],
       [
-        13700,
+        15600,
         "send",
         "Discovery request",
         "Finding your matches…",
@@ -180,7 +197,7 @@
         "Checking stored specifications",
       ],
       [
-        15700,
+        17500,
         "score",
         "Matching specifications",
         "Ranking laptops…",
@@ -188,15 +205,15 @@
         "Applying the portability preference",
       ],
       [
-        17800,
+        19300,
         "results",
         "Your shortlist",
         "Finch Air ranks first",
         [],
-        "Both laptops meet the memory requirement.",
+        "Both meet your budget and RAM minimum.",
       ],
       [
-        20900,
+        21500,
         "compare",
         "Side by side",
         "Same memory, different weight",
@@ -204,22 +221,39 @@
         "Arbor Pro weighs 700 g more.",
       ],
       [
-        24100,
+        23900,
         "winner",
         "Why Finch Air?",
         "A lighter travel companion",
         [],
-        "Both have 16 GB. Finch wins because you prioritised low weight.",
+        "Finch is lighter. You put portability first.",
+      ],
+      [
+        26800,
+        "compare",
+        "Change priority",
+        "Screen size over weight",
+        [],
+        "Reusing the same specifications…",
+      ],
+      [
+        28900,
+        "winner",
+        "Reranked · No new AI call",
+        "Arbor Pro takes first place",
+        [],
+        "The 16″ display now outweighs the extra 700 g.",
       ],
     ];
     let step = -1;
-    play(tour, 27900, (t) => {
+    play(tour, 32700, (t) => {
       const i = records.findLastIndex((row) => t >= row[0]);
-      $(".meter24 i").style.transform = "scaleX(" + t / 27900 + ")";
+      $(".meter24 i").style.transform = "scaleX(" + t / 32700 + ")";
       if (i === step) return;
       step = i;
       const [, view, key, title, choices, summary, pick] = records[i];
       tour.dataset.view = view;
+      tour.classList.toggle("larger", i === records.length - 1);
       tour.dataset.step = i;
       $(".key24").textContent = key;
       $(".ask24").textContent = title;
@@ -238,26 +272,55 @@
       );
     });
   }
-  const flow = document.querySelector(".pipeline");
-  if (flow) {
+  for (const flow of document.querySelectorAll(".pipeline")) {
     const nodes = [...flow.querySelectorAll(".station")];
     let current = -1;
-    play(flow, nodes.length * 3200, (t) => {
-      const i = Math.min(nodes.length - 1, Math.floor(t / 3200));
-      if (current !== i) {
-        current = i;
-        flow.querySelector(".state24").textContent =
-          nodes[i].querySelector("small").textContent;
-        nodes.forEach((node, j) => {
-          node.classList.toggle("live", i === j);
-          node.classList.toggle("sent", j < i);
-          node.style.removeProperty("--step");
-        });
-      }
-      nodes[i].style.setProperty(
-        "--step",
-        Math.min(100, Math.max(0, (t - i * 3200 - 1000) / 22)) + "%",
-      );
-    });
+    const visible = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.intersectionRatio >= 0.42) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+      },
+      { rootMargin: "-105px 0px -24px 0px", threshold: [0, 0.42] },
+    );
+    nodes.forEach((n) => observer.observe(n));
+    flow.querySelector(".replay24").addEventListener("click", () =>
+      nodes[0].scrollIntoView({
+        block: "center",
+        behavior: "instant",
+      }),
+    );
+    play(
+      flow,
+      nodes.length * 3200,
+      (t) => {
+        const i = Math.min(nodes.length - 1, Math.floor(t / 3200));
+        if (current !== i) {
+          current = i;
+          flow.querySelector(".state24").textContent =
+            nodes[i].querySelector("small").textContent;
+          nodes.forEach((node, j) => {
+            node.classList.toggle("live", i === j);
+            node.classList.toggle("sent", j < i);
+            node.style.removeProperty("--step");
+          });
+        }
+        nodes[i].style.setProperty(
+          "--step",
+          Math.min(100, Math.max(0, (t - i * 3200 - 1000) / 22)) + "%",
+        );
+      },
+      (time, next) => {
+        // A long scroll can skip several stations. Resume at the first readable one.
+        if (!visible.size) return time;
+        if (!visible.has(nodes[current]))
+          return nodes.findIndex((n) => visible.has(n)) * 3200;
+        const target = Math.floor(next / 3200);
+        if (target < nodes.length && !visible.has(nodes[target])) return time;
+        return next;
+      },
+    );
   }
 })();
