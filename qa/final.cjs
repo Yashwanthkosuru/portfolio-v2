@@ -90,13 +90,18 @@ fs.mkdirSync(output, { recursive: true });
         await click(".replay24");
         assert.equal(await q(".discovery").getAttribute("data-step"), "0");
         if (width > 900 && engine === chromium) {
-          for (let i = 1; i <= 12; i++) {
+          for (let i = 1; i <= 23; i++) {
             await q('[data-step="' + i + '"]').waitFor();
-            assert.equal(
-              await q(".route24 .lit").innerText(),
-              await p.locator(".route24 span").nth(i).innerText(),
-            );
-            if ([3, 6, 11, 12].includes(i)) await snap("step" + i);
+            if (i >= 11 && i <= 18) {
+              assert.equal(await p.locator(".wire.live").count(), 1);
+              assert(await q(".packet24").isVisible());
+            }
+            if ([3, 6, 9].includes(i))
+              assert.equal(await p.locator(".choices24 .selected").count(), 1);
+            if ([3, 6, 9, 13, 17, 20, 22, 23].includes(i)) {
+              await wait(700);
+              await snap("step" + i);
+            }
           }
           await wait(1300);
         }
