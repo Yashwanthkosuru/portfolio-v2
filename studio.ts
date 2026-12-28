@@ -34,7 +34,10 @@ copy.onclick = async () => {
     output.textContent = "Email selected. Use Copy to save it.";
   }
 };
-choose(".waypoints button", (index) => {
+function showStop(index: number) {
+  document.querySelectorAll(".waypoints button").forEach((b, i) => {
+    b.setAttribute("aria-pressed", String(index === i));
+  });
   const canal = required(document.querySelector<HTMLElement>(".canal"));
   canal.dataset.stop = String(index);
   required(canal.querySelector(".career-art")).setAttribute(
@@ -53,7 +56,13 @@ choose(".waypoints button", (index) => {
   document.querySelectorAll(".stops>div").forEach((entry, i) => {
     entry.classList.toggle("chosen", index === i);
   });
-});
+}
+choose(".waypoints button", showStop);
+document
+  .querySelector(".canal")
+  ?.addEventListener("journey", (e) =>
+    showStop((e as CustomEvent<number>).detail),
+  );
 const weather = document.querySelector<HTMLButtonElement>(".weather");
 if (weather && document.documentElement.classList.contains("paused"))
   weather.textContent = "Resume ambience";

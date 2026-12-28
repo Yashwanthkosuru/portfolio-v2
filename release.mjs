@@ -31,7 +31,7 @@ const pages = [
   "404",
 ];
 const files =
-  "mark.svg journey.webp refinement.css window.js district.js interests.js topics.js mini.js world.css morning-1.webp morning-2.webp morning-0.webp share.jpg Yashwanth_AK_Resume.pdf Learning.webp Rising.webp Tower.webp glory.webp insta.webp trophy.webp guide.svg room-0.webp room-1.webp room-2.webp tour.js final.css map.svg poster.svg ybuy-landing.jpg ybuy-mobile.jpg site.css night.css polish.css refine.css theme.js studio.js manrope-LICENSE mono-LICENSE space-LICENSE manrope.woff2 mono.woff2 space.woff2".split(
+  "mark.svg journey.webp refinement.css window.js district.js interests.js topics.js mini.js world.css morning-1.webp morning-2.webp morning-0.webp share.jpg Yashwanth_AK_Resume.pdf Learning.webp Rising.webp Tower.webp glory.webp insta.webp trophy.webp guide.svg room-0.webp room-1.webp room-2.webp tour.js final.css map.svg poster.svg site.css night.css polish.css refine.css theme.js studio.js manrope-LICENSE mono-LICENSE space-LICENSE manrope.woff2 mono.woff2 space.woff2".split(
     " ",
   );
 const expected =
@@ -72,6 +72,24 @@ if (
     "b8068bd665d80e6a2a1ecee5a92d7d5da5f725ec524d2a038cf0d3afa1f2f47d"
 )
   unlinkSync(prior);
+if (
+  existsSync("public/ybuy-mobile.jpg") &&
+  lstatSync("public/ybuy-mobile.jpg").isFile() &&
+  createHash("sha256")
+    .update(readFileSync("public/ybuy-mobile.jpg"))
+    .digest("hex") ===
+    "790487b7bdf97b4f8e38d2859e837df023db15bb53e1371afb4b572164c934b2"
+)
+  unlinkSync("public/ybuy-mobile.jpg");
+if (
+  existsSync("public/ybuy-landing.jpg") &&
+  lstatSync("public/ybuy-landing.jpg").isFile() &&
+  createHash("sha256")
+    .update(readFileSync("public/ybuy-landing.jpg"))
+    .digest("hex") ===
+    "070b4f9e962f64041bafc23fcf8fcd7976fb90320b4b98d2e953c32bdd86c493"
+)
+  unlinkSync("public/ybuy-landing.jpg");
 const permitted = new Set([
   ...files,
   ...pages.map((p) => `${p}.html`),
