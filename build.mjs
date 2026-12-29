@@ -9,8 +9,9 @@ writeFileSync(
 );
 import { stories } from "./stories.mjs";
 cpSync("assets", "dist", { recursive: true });
-import { strip } from "./world.mjs";
+import { strip, walk } from "./world.mjs";
 writeFileSync("dist/guide.svg", strip);
+writeFileSync("dist/walk.svg", walk);
 const interests = JSON.parse(readFileSync("interests.json", "utf8"));
 if (
   interests.playlist &&
