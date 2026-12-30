@@ -36,7 +36,7 @@ With delivery off, visitors can email the owner directly. No form input is colle
 
 Verify the fixed recipient, no extra recipients, reply-to and abuse controls before activation. The template uses from_name, from_email, to_name and message. Reply To uses email. Subject and optional company are included in message. The client checks the exact origin, a honeypot, duplicate submissions and a cooldown. These checks cannot enforce provider-side restrictions. Domain allowlisting may require a paid plan.
 
-Set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_ENABLED=true and EMAILJS_ORIGIN to the exact HTTPS production origin without a trailing slash. Preview builds omit these settings from output. Leave SITE_ORIGIN empty during noindex testing. When indexing is approved set SITE_ORIGIN to the same origin. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits same-origin requests and the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
+For Production only, verify the fixed recipient, template fields, provider origin allowlist and spam controls before setting EMAILJS_CONTROLS_APPROVED=true. Without approval or on an unmatched host, production offers a local mail draft only. Provider acceptance does not confirm inbox delivery. Set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_ENABLED=true and EMAILJS_ORIGIN to the exact HTTPS production origin without a trailing slash. Preview builds omit these settings from output. Leave SITE_ORIGIN empty during noindex testing. When indexing is approved set SITE_ORIGIN to the same origin. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits same-origin requests and the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
 
 ## Verify
 
@@ -55,3 +55,7 @@ Official references
 - https://vercel.com/docs/project-configuration/vercel-json
 - https://vercel.com/kb/guide/custom-404-page
 - https://www.emailjs.com/docs/rest-api/send/
+
+## Copyright and usage
+
+© Yashwanth A Kosuru. Unless permitted by law, applicable platform terms or a separate licence, obtain permission before copying, redistributing or using AI to recreate my original writing, designs or code. Third-party artwork, fonts and other assets remain subject to their owners’ rights, notices and licences. The crawler preferences in robots.txt depend on voluntary compliance.

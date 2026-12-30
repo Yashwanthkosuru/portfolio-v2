@@ -116,7 +116,12 @@ for (const page of pages) {
       '<meta name="mini-enabled" content="yes"></head>',
     );
   }
-  if (active)
+  if (process.env.VERCEL_ENV === "production")
+    html = html.replace(
+      "</head>",
+      '<meta name="contact-draft" content="yes"></head>',
+    );
+  if (active && process.env.EMAILJS_CONTROLS_APPROVED === "true")
     html = html.replace(
       "</head>",
       `<meta name="contact-settings" content="${mailOrigin}" data-service="${service}" data-template="${template}" data-key="${key}"></head>`,
@@ -142,6 +147,6 @@ else if (existsSync("public/sitemap.xml")) unlinkSync("public/sitemap.xml");
 writeFileSync(
   "public/robots.txt",
   origin
-    ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
+    ? `User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
     : "User-agent: *\nDisallow: /\n",
 );

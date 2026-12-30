@@ -131,7 +131,7 @@ for (const engine of [chromium, firefox, webkit]) {
     assert.equal(await t.evaluate(() => window.calls), 1);
     await t.waitForTimeout(2000);
     await submit.click();
-    await t.getByText(/Message sent/).waitFor();
+    await t.getByText(/EmailJS accepted/).waitFor();
     await t.locator("a[download]").first().click();
     assert.match(await t.locator(".bye span").textContent(), /reaching out/);
     if (engine === chromium)

@@ -279,7 +279,8 @@
     const first = matches[0];
     const local = { text: first.text, source: first };
     if (!context && first.id !== "contact") previous = q;
-    if (!online || first.id === "contact") return local;
+    if (!online || first.id === "contact" || first.id === "collaboration")
+      return local;
     try {
       const response = await fetch("/api/mini", {
         method: "POST",

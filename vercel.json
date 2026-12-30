@@ -1,4 +1,7 @@
 {
+  "git": {
+    "deploymentEnabled": { "feature/after-hours-collaboration": false }
+  },
   "framework": null,
   "installCommand": "npm ci --include=dev",
   "buildCommand": "npm run build",

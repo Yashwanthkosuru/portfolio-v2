@@ -606,6 +606,19 @@ html:not(.ready) .correspondence .letter {
 .note fieldset {
   display: contents;
 }
+footer .usage {
+  max-width: 48rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 14px;
+}
+footer .usage summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+footer .usage p {
+  line-height: 1.6;
+}
 .note fieldset:disabled {
   display: none;
 }

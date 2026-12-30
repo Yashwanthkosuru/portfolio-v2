@@ -2,6 +2,10 @@ const assert = require("node:assert/strict");
 const { topics, retrieve } = require("../lib/portfolio.cjs");
 const handler = require("../api/mini.js");
 const cases = {
+  "Availability for freelance work?": "collaboration",
+  "His availability next Tuesday?": undefined,
+  "What are his freelance rates?": undefined,
+  "Does he guarantee contract work?": undefined,
   "Does he have GraphQL experience?": "federation",
   "What did he do for GraphQL performance?": "listing",
   "How does YBuy handle dynamic categories?": "category",
@@ -118,6 +122,6 @@ const invoke = async (body, expected, opts = {}) => {
   await invoke(valid, 429);
   assert.equal(calls, 3);
   console.log(
-    "20 retrieval cases and 10 mocked endpoint requests passed. No external network.",
+    `${Object.keys(cases).length} retrieval cases and 10 mocked endpoint requests passed. No external network.`,
   );
 })();

@@ -223,14 +223,17 @@ const enabled = Boolean(
   configNode.content === location.origin &&
   Object.values(emailConfig).every(Boolean),
 );
-if (enabled) {
-  required(letter.querySelector("summary")).textContent = "Write a message";
+const draftOnly =
+  !enabled && !!document.querySelector('meta[name="contact-draft"]');
+if (enabled || draftOnly) {
   required(note.querySelector("fieldset")).disabled = false;
   sendButton.disabled = false;
-  required(note.querySelector("#availability")).textContent =
-    "EmailJS processes your contact details, subject and message to contact me. Please omit sensitive information.";
+  required(note.querySelector("#availability")).textContent = draftOnly
+    ? "Prepare a draft in your email app. Review it and press Send there. This page won’t send your message."
+    : "EmailJS processes your contact details, subject and message to contact me. Please omit sensitive information.";
 }
-if (!enabled)
+if (draftOnly) sendButton.textContent = "Open email draft";
+if (!enabled && !draftOnly)
   for (const field of note.querySelectorAll<
     HTMLInputElement | HTMLTextAreaElement
   >("input,textarea"))
@@ -239,11 +242,32 @@ let pending = false;
 let lastAttempt = 0;
 note.onsubmit = async (event) => {
   event.preventDefault();
-  if (!enabled || pending) return;
+  if ((!enabled && !draftOnly) || pending) return;
   const fields = Object.fromEntries(new FormData(note));
   if (fields.website) return;
   if (!String(fields.message).trim()) {
     statusLine.textContent = "Please enter a message.";
+    return;
+  }
+  if (draftOnly) {
+    const recipient = required(
+      document.querySelector<HTMLAnchorElement>('.reach a[href^="mailto:"]'),
+    );
+    const body = [
+      fields.message,
+      "",
+      fields.from_name,
+      fields.company,
+      fields.from_email,
+    ].join("\n");
+    statusLine.textContent =
+      "Check your email app before sending. If the draft is missing or incomplete, use the email address above.";
+    location.href =
+      recipient.href +
+      "?subject=" +
+      encodeURIComponent(String(fields.subject).trim() || "Portfolio enquiry") +
+      "&body=" +
+      encodeURIComponent(body);
     return;
   }
   if (Date.now() - lastAttempt < 2000) {
@@ -282,7 +306,8 @@ note.onsubmit = async (event) => {
     if (response.status !== 200 || (await response.text()).trim() !== "OK")
       throw Error("Unconfirmed");
     note.reset();
-    statusLine.textContent = "Message sent. Thank you!";
+    statusLine.textContent =
+      "EmailJS accepted your message for delivery. Thank you!";
     farewell(5);
   } catch {
     statusLine.textContent =

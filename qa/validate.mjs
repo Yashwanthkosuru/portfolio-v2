@@ -42,11 +42,24 @@ assert.throws(() =>
   }),
 );
 const dummy = {
+  EMAILJS_CONTROLS_APPROVED: "true",
   EMAILJS_ENABLED: "true",
   EMAILJS_SERVICE_ID: "service_demo",
   EMAILJS_TEMPLATE_ID: "template_demo",
   EMAILJS_PUBLIC_KEY: "demo",
 };
+execFileSync(process.execPath, ["release.mjs"], {
+  env: {
+    ...dummy,
+    EMAILJS_CONTROLS_APPROVED: "false",
+    VERCEL_ENV: "production",
+    EMAILJS_ORIGIN: test,
+  },
+});
+assert.ok(
+  !doc("index.html").includes("contact-settings") &&
+    doc("index.html").includes("contact-draft"),
+);
 for (const mode of ["preview", "production"]) {
   execFileSync(process.execPath, ["release.mjs"], {
     env: { ...dummy, VERCEL_ENV: mode, EMAILJS_ORIGIN: test },
@@ -78,6 +91,11 @@ const pages = readdirSync("public").filter(
 );
 assert.equal(pages.length, 6);
 assert.equal(doc("sitemap.xml").match(/<loc>/g).length, 6);
+assert.ok(
+  doc("robots.txt").includes(
+    "User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: *\nAllow: /",
+  ),
+);
 assert.ok(doc("robots.txt").includes(test + "/sitemap.xml"));
 for (const page of pages) {
   const url = test + "/" + (page === "index.html" ? "" : page),
