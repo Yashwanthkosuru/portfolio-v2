@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 const conf = JSON.parse(read("vercel.json"));
-const test = "https://origin.invalid";
+const test = "https://www.yashwanth-a-kosuru.com";
 const run = (env, site) =>
   execFileSync(process.execPath, ["release.mjs"], {
     env: {
@@ -37,6 +37,7 @@ assert.throws(() =>
       VERCEL_ENV: "production",
       SITE_ORIGIN: test,
       EMAILJS_ENABLED: "true",
+      EMAILJS_CONTROLS_APPROVED: "true",
     },
     stdio: "pipe",
   }),
@@ -62,7 +63,7 @@ assert.ok(
 );
 for (const mode of ["preview", "production"]) {
   execFileSync(process.execPath, ["release.mjs"], {
-    env: { ...dummy, VERCEL_ENV: mode, EMAILJS_ORIGIN: test },
+    env: { ...dummy, VERCEL_ENV: mode, EMAILJS_ORIGIN: test, SITE_ORIGIN: "" },
     stdio: "pipe",
   });
   assert.equal(
@@ -82,7 +83,21 @@ for (const env of ["preview", "production"]) {
     env === "production",
   );
 }
-run("production", test);
+execFileSync(process.execPath, ["release.mjs"], {
+  env: { VERCEL_ENV: "production" },
+});
+assert.ok(!doc("index.html").includes("contact-settings"));
+assert.ok(doc("index.html").includes("contact-draft"));
+assert.throws(() =>
+  execFileSync(process.execPath, ["release.mjs"], {
+    env: {
+      ...dummy,
+      VERCEL_ENV: "production",
+      EMAILJS_ORIGIN: "https://yashwanth-a-kosuru.com",
+    },
+    stdio: "pipe",
+  }),
+);
 console.log(
   "R3 identity, deployment exclusions, disabled and mock configuration gates passed",
 );
@@ -112,6 +127,8 @@ for (const page of pages) {
   ])
     assert.ok(html.includes(s), s);
   assert.ok(!html.includes("noindex"));
+  assert.match(html, /<title>[^<]*Yashwanth A Kosuru[^<]*<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]+"/);
   assert.equal(
     (html.match(/href="Yashwanth_AK_Resume.pdf" download/g) || []).length,
     2,
@@ -227,5 +244,5 @@ assert.ok(
   !existsSync("public/sitemap.xml") && doc("index.html").includes("noindex"),
 );
 console.log(
-  "Preview override and unset production origin remain non-indexable",
+  "Preview override and explicitly blank production origin remain non-indexable",
 );

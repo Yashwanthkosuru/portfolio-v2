@@ -24,7 +24,7 @@ For iPhone testing only on a trusted network, serve dist with python3 -m http.se
 
 1. Review the local commits first. Pushing to a connected branch can trigger a deployment. Confirm the intended repository, production branch and access controls before authorizing a push.
 2. Import the approved Git repository in Vercel, or check its existing integration. Use the directory containing package.json as Root Directory, framework Other and Node 24.x. Keep system environment variables enabled. The committed vercel.json selects npm ci --include=dev, npm run build and public. No local output needs to be uploaded. Future authorized Git changes rebuild all pages.
-3. Set SITE_ORIGIN only for Production to the final approved HTTPS origin without a path. Preview builds and builds without an origin stay noindex, disallow crawling and omit the sitemap. For internal testing keep SITE_ORIGIN unset. Noindex is not access control. Vercel Standard Protection excludes production domains. Confirm protection separately before exposing any internal production build.
+3. Set SITE_ORIGIN only for Production to the final approved HTTPS origin without a path. Public production defaults to https://www.yashwanth-a-kosuru.com. For private production builds explicitly set SITE_ORIGIN to an empty string. Nonproduction builds always stay noindex, disallow crawling and omit the sitemap. Noindex is not access control. Vercel Standard Protection excludes production domains. Confirm protection separately before exposing any internal production build.
 4. See .env.example for public settings. Use Vercel Environment Variables, not a committed .env file. Local scripts read the process environment. Test email setup separately as described below.
 5. Verify /, all five .html cases, /Yashwanth_AK_Resume.pdf, /share.jpg, /mark.svg and a nested missing URL returning the custom page with HTTP 404. Keep cleanUrls false. Verify production headers, robots.txt, sitemap.xml, canonical and social URLs and the YBuy link after domain renewal. Check actual Safari and iPhone Safari. Keep the prior deployment available for rollback.
 
@@ -32,11 +32,11 @@ The build compiles studio.ts and generates the seven HTML files, guide and stati
 
 ## Contact
 
-With delivery off, visitors can email the owner directly. No form input is collected. The YBuy demo and case remain local until the external destination is verified. No YBuy source is required.
+With delivery off, the production form prepares a local email draft. Direct email remains available. Preview builds show only the direct link. The YBuy demo and case remain local until the external destination is verified. No YBuy source is required.
 
 Verify the fixed recipient, no extra recipients, reply-to and abuse controls before activation. The template uses from_name, from_email, to_name and message. Reply To uses email. Subject and optional company are included in message. The client checks the exact origin, a honeypot, duplicate submissions and a cooldown. These checks cannot enforce provider-side restrictions. Domain allowlisting may require a paid plan.
 
-For Production only, verify the fixed recipient, template fields, provider origin allowlist and spam controls before setting EMAILJS_CONTROLS_APPROVED=true. Without approval or on an unmatched host, production offers a local mail draft only. Provider acceptance does not confirm inbox delivery. Set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_ENABLED=true and EMAILJS_ORIGIN to the exact HTTPS production origin without a trailing slash. Preview builds omit these settings from output. Leave SITE_ORIGIN empty during noindex testing. When indexing is approved set SITE_ORIGIN to the same origin. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits same-origin requests and the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
+For Production only, verify the fixed recipient, template fields, provider origin allowlist and spam controls before setting EMAILJS_CONTROLS_APPROVED=true. Without approval or on an unmatched host, production offers a local mail draft only. Provider acceptance does not confirm inbox delivery. Set EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_ENABLED=true and EMAILJS_ORIGIN to the exact HTTPS production origin without a trailing slash. Preview builds omit these settings from output. Use an explicit empty SITE_ORIGIN for private production testing. When indexing is approved set SITE_ORIGIN to the same origin. These identifiers are public by design. Never enter a private key. The script requires a matching origin. The CSP permits same-origin requests and the EmailJS API. Only a successful service response triggers the thank-you state, which acknowledges acceptance, not inbox delivery. Automated tests use mocks only.
 
 ## Verify
 
@@ -45,6 +45,7 @@ Run npm run typecheck, npm run lint, npm run build and npm audit. Install test b
 - Serve dist on loopback port 48173 and run npm test in another terminal.
 - Serve dist on loopback port 48174 in place of 48173 and run npm run test:refinement for Daybreak and mocked contact states.
 - Run npm run test:hosting for the local production and preview simulation. It rewrites public in test mode. Rebuild afterwards.
+- Run node qa/panel.mjs to exercise both themes, chat, the collaboration link and skyline clearance. Run node qa/collaboration.cjs separately for intercepted contact tests.
 - Biome reports descending selector specificity in assets/refine.css around the field controls, Daybreak overrides and responsive rules. These layered selectors are retained to preserve the approved cascade. Check both themes, keyboard focus, the gallery and the contact fallback before changing their order.
 
 Older delivery documents describe previous snapshots. This README supersedes their publishing and R3 instructions. Keep source documents, tests, environment files, private credentials and generated folders out of public.

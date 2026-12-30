@@ -10,10 +10,12 @@ import {
   lstatSync,
 } from "node:fs";
 import { createHash } from "node:crypto";
-const raw =
-  process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
-    ? ""
-    : process.env.SITE_ORIGIN?.trim();
+const production = process.env.VERCEL_ENV === "production";
+const approvedOrigin = "https://www.yashwanth-a-kosuru.com";
+// Only public production defaults to indexing. Explicit blank keeps private builds closed.
+const raw = production
+  ? (process.env.SITE_ORIGIN ?? approvedOrigin).trim()
+  : "";
 const origin = raw ? new URL(raw).origin : "";
 if (
   raw &&
@@ -45,7 +47,7 @@ for (const dir of ["assets", "dist"]) {
     throw Error("R3 checksum mismatch");
 }
 // The test site can accept messages without opting into indexing.
-const mailOrigin = process.env.EMAILJS_ORIGIN?.trim() || origin;
+const mailOrigin = process.env.EMAILJS_ORIGIN?.trim() || approvedOrigin;
 const active =
   process.env.VERCEL_ENV === "production" &&
   process.env.EMAILJS_ENABLED === "true";
@@ -56,6 +58,7 @@ const {
 } = process.env;
 if (
   active &&
+  process.env.EMAILJS_CONTROLS_APPROVED === "true" &&
   (!/^https:\/\/[a-z0-9.-]+\.[a-z]+$/i.test(mailOrigin) ||
     new URL(mailOrigin).origin !== mailOrigin ||
     (origin && mailOrigin !== origin) ||

@@ -207,6 +207,22 @@ letter.ontoggle = () => {
   if (letter.open) farewell(3);
 };
 const note = required(document.querySelector<HTMLFormElement>(".note"));
+document
+  .querySelector<HTMLAnchorElement>(".collab a")
+  ?.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    letter.open = true;
+    const subject = note.querySelector<HTMLInputElement>('[name="subject"]');
+    if (subject && !subject.disabled && !subject.value.trim())
+      subject.value = "Project enquiry";
+    const target =
+      note.querySelector<HTMLElement>('input[name="from_email"]:enabled') ??
+      required(note.querySelector("a"));
+    target.focus({ preventScroll: true });
+    letter.scrollIntoView({ block: "start" });
+  });
 const sendButton = required(note.querySelector("button"));
 const statusLine = required(note.querySelector(".notice"));
 // Production-only configuration. Preview builds retain the direct email link.

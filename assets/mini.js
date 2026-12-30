@@ -60,7 +60,7 @@
     let edge = bottom;
     const controls = Array.from(
       document.querySelectorAll(
-        "main :is(a,button,input,summary,select,textarea),footer :is(a,button,input,summary,textarea)",
+        "main :is(a,button,input,summary,select,textarea),footer :is(a,button,input,summary,textarea,.signature)",
       ),
       (el) => el.getBoundingClientRect(),
     ).filter(
@@ -137,7 +137,7 @@
     }
     clearTimeout(settled);
     if (!frozen) {
-      if (frame || progress === 0 || progress === 1) dock.style.translate = "";
+      if (frame || progress === 0) dock.style.translate = "";
       else
         settled = setTimeout(() => {
           if (!modal.open && !keyboardFocus) clearance(x, width);
@@ -161,7 +161,7 @@
                 innerHeight - friend.getBoundingClientRect().top + 8,
               ),
             );
-      const w = Math.min(416, right - left);
+      const w = Math.min(376, right - left);
       modal.style.width = w + "px";
       modal.style.left =
         Math.max(left, Math.min(right - w, x + (width - w) / 2)) + "px";
@@ -347,7 +347,7 @@
       small.textContent = result.ai
         ? "AI · based on published work"
         : "Portfolio FAQ";
-      reply.append(document.createElement("br"), small);
+      reply.append(small);
       if (result.retry) {
         const retry = document.createElement("button");
         retry.textContent = "Retry AI";
